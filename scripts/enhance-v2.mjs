@@ -31,10 +31,10 @@ if (mapEntries[f]) {
   else html = html.replace(/(<header class="reader-hero"[\s\S]*?<\/header>)/, '$1'+link);
 }
 if(f==='index.html') html=html.replace('</h1>', '</h1><p class="geo-related"><a href="geography.html">⌖ 地理、历史与文化 · 图解、实时底图与复习视频 →</a></p>');
-html = html.replace(/<meta name="atlas-version" content="[^"]+">/, '<meta name="atlas-version" content="2.3.0">')
-  .replaceAll('v2.0.0 · 2026-10-23','v2.3.0 · 2026-11-19')
-  .replaceAll('2026-10-23 · v2.0','2026-11-19 · v2.3')
-  .replace(/GTstudy v2\.0(?!\d)/g, 'GTstudy v2.3');
+html = html.replace(/<meta name="atlas-version" content="[^"]+">/, '<meta name="atlas-version" content="2.4.0">')
+  .replaceAll('v2.0.0 · 2026-10-23','v2.4.0 · 2026-11-30')
+  .replaceAll('2026-10-23 · v2.0','2026-11-30 · v2.4')
+  .replace(/GTstudy v2\.0(?!\d)/g, 'GTstudy v2.4');
 if(f==='geography.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css"></head>').replace('</body>','<script type="module" src="assets/geo/maps.js"></script></body>');
 else if(mapEntries[f]||f==='index.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css"></head>');
 html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/navigation.css"></head>`).replace('</body>',`<script src="${prefix}assets/navigation.js" defer></script></body>`);

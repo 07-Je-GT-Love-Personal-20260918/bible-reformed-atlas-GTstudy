@@ -9,6 +9,7 @@ await import('./build-v2-home.mjs');
 await import('./build-geography.mjs');
 await import('./build-panorama.mjs');
 await import('./enhance-v2.mjs');
+await import('./install-scripture-reader.mjs');
 const destination=resolve('dist');
 if(dirname(destination)!==resolve('.')||basename(destination)!=='dist')throw Error('Unexpected static output path');
 await rm(destination,{recursive:true,force:true});

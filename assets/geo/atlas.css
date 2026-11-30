@@ -49,3 +49,22 @@
 .geo-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--blue) 7%,var(--card))}
 @media(prefers-reduced-motion:reduce){.geo-path{animation:none}}
 .geo-diagram{--geo-land:color-mix(in srgb,#d2ba78 27%,var(--card));background:color-mix(in srgb,#49aeb9 24%,var(--card));overflow:hidden}
+
+.geo-jump a {display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--green);font-weight:750}
+.geo-case-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;align-items:start}
+.geo-case {min-width:0;padding:clamp(12px,2.5vw,24px);border:1px solid var(--line);border-block-start:4px solid var(--scene);border-radius:17px;background:var(--card);overflow-wrap:anywhere}
+.geo-case h3 {margin:0;display:flex;gap:.48em;align-items:baseline;color:var(--ink)}
+.geo-case h3 span {color:var(--scene)}
+.geo-case-time {margin:.32em 0;color:var(--muted);font-size:.86rem}
+.geo-case-trail {display:flex;gap:7px 8px;flex-wrap:wrap;align-items:center;padding:0;list-style:none;margin:.8rem 0}
+.geo-case-trail li {display:flex;align-items:center;gap:8px;border-radius:8px;padding:3px 8px;background:color-mix(in srgb,var(--scene) 15%,var(--card));font-size:.86rem;color:var(--ink)}
+.geo-case-trail li+li::before {content:'→';color:var(--muted)}
+.geo-case-question {color:var(--ink);margin:.8rem 0}
+.geo-case-details {border-block-start:1px solid var(--line);margin:.65rem 0}
+.geo-case-details summary {cursor:pointer;padding:.58rem 0;font-weight:750;color:var(--green)}
+.geo-case-details dl {margin:.25rem 0 .9rem}
+.geo-case-details dl>div {padding:.6em .8em;border-inline-start:3px solid var(--scene);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--scene) 7%,var(--card));margin:.5em 0}
+.geo-case-details dt {font-weight:800;color:var(--ink)}
+.geo-case-details dd {margin:.18em 0 0}
+.geo-case-links {display:flex;flex-wrap:wrap;gap:.5em .9em;font-size:.87rem}
+.geo-case .geo-recall {margin:0}

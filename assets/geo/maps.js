@@ -8,6 +8,11 @@ const status = $('geo-status');
 
 const osm = '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>';
 const providers = {
+  esri: {
+    name: 'Esri World Imagery',
+    tile: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
+    credit: '<a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Imagery © Esri, Maxar, Earthstar Geographics and contributors</a>'
+  },
   osm: {
     name: 'OpenStreetMap',
     tile: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
@@ -31,7 +36,7 @@ let generation = 0;
 let resizeTimer;
 let lastSize = '';
 let cancelTiles = () => {};
-const sourceKeys = ['carto', 'topo', 'osm'];
+const sourceKeys = ['carto', 'esri', 'osm', 'topo'];
 const currentScene = () => scenes.find(scene => scene.id === sceneField.value);
 const currentPlace = () => currentScene()?.places[Number(placeField.value)];
 
@@ -91,8 +96,6 @@ async function drawMap() {
   if (!location) return;
   const request = ++generation;
   cancelTiles();
-  layer.replaceChildren();
-  $('geo-credit').textContent = '';
   $('geo-zoom').value = zoom;
   $('geo-minus').disabled = zoom <= 4;
   $('geo-plus').disabled = zoom >= 12;
@@ -146,7 +149,7 @@ async function drawMap() {
     status.textContent = key === requested ? `已加载 ${provider.name}` : `已自动换用 ${provider.name}`;
     return;
   }
-  stopMap('三个实时底图暂时无法连接。可继续读本站示意，也可换源后重试。');
+  stopMap('四个实时底图暂时无法连接。可继续读本站示意，也可换源后重试。');
 }
 
 $('geo-load').disabled = true;

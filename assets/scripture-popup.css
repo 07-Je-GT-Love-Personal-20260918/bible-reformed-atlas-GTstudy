@@ -1,0 +1,53 @@
+a.scripture-cite {
+  text-decoration: underline dotted 1px;
+  text-underline-offset: .2em;
+  color: var(--link, #116e67);
+  cursor: pointer;
+}
+a.scripture-cite:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--ink, #153932);
+  background: color-mix(in srgb, #41b8a2 23%, transparent);
+  border-radius: .2em;
+}
+.scripture-reader[hidden], .scripture-reader [hidden] { display: none !important; }
+.scripture-reader {
+  position: fixed; z-index: 1500; box-sizing: border-box;
+  max-height: calc(100dvh - 20px); overflow: auto; overscroll-behavior: contain;
+  border: 1px solid #a8c7bb; border-radius: 18px; padding: 0;
+  background: #f7fbf8; color: #153932;
+  box-shadow: 0 12px 34px #092e2a38, 0 2px 7px #092e2a1a;
+  font-size: .94rem; line-height: 1.45;
+  animation: scripture-in .15s ease-out both;
+}
+.scripture-reader :is(button, select, a):focus-visible { outline: 2px solid #077c6e; outline-offset: 2px; }
+.scripture-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  background: linear-gradient(112deg,#dff2e9,#fff4db);
+  padding: 11px 12px 10px 15px;
+}
+.scripture-header h2, .scripture-header p { margin: 0; color: #173c34; }
+.scripture-header h2 { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.scripture-header p { font-size: .75rem; font-weight: 700; margin-bottom: .18rem; color: #316354; }
+.scripture-header button {
+  inline-size: 40px; block-size: 40px; flex: none; padding: 0;
+  border: 1px solid #a8c7bb; border-radius: 50%; background: #fffaf0; color: #173c34;
+  font: 1.3rem/1 system-ui; cursor: pointer;
+}
+.scripture-ranges {
+  display: flex; align-items: center; gap: 8px;
+  margin: 9px 14px 4px; color: #183c34; font-size: .84rem;
+}
+.scripture-ranges select {
+  min-width: 0; max-width: 100%; min-height: 34px; padding: 3px 6px;
+  font: inherit; border: 1px solid #809e91; border-radius: 7px; background: #fff; color: #183c34;
+}
+.scripture-status { margin: 6px 14px 0; font-size: .79rem; color: #3d6058; }
+.scripture-frame { margin: 7px 12px 0; border: 1px solid #d5e1d7; border-radius: 9px; overflow: hidden; }
+.scripture-frame iframe { display: block; width: 100%; height: clamp(96px, 30dvh, 230px); border: 0; background: white; }
+.scripture-frame iframe.scripture-single { height: clamp(86px, 17dvh, 115px); }
+.scripture-sources { padding: 9px 14px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 15px; }
+.scripture-sources a { color: #145e51; text-underline-offset: .15em; }
+.scripture-sources small { flex-basis: 100%; color: #48635b; }
+@keyframes scripture-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .scripture-reader { animation: none; } }
+html[data-motion="off"] .scripture-reader { animation: none; }
