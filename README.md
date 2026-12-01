@@ -1,19 +1,28 @@
 # 整本圣经 · 救赎历史与逐卷深读
 
-**整本圣经-20261201-v2.5.0-GTstudy**
+**整本圣经-20261201-v2.6.0-GTstudy**
 
-默认首页直接显示全部66卷；全景位于第二入口。欧陆改革宗、救赎历史、圣约神学与圣经神学为整体框架。
+首页可读救赎主线，也可直接检索 66 卷。全景依六个历史转折组织地点、事件、经文与圣约意义。
 
 ## 三个公开部署与原仓库
 
 | 平台 | 公开地址 |
 | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/bible-reformed-atlas-GTstudy/ |
-| Vercel | https://bible-reformed-atlas-20261201-v2-5-gtstudy.vercel.app/ |
-| Surge | https://bible-reformed-atlas-20261201-v2-5-gtstudy.surge.sh/ |
+| Vercel | https://bible-reformed-atlas-20261201-v2-6-gtstudy.vercel.app/ |
+| Surge | https://bible-reformed-atlas-20261201-v2-6-gtstudy.surge.sh/ |
 | GitHub 源码 | https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy |
 
 仓库已按要求改名为仅含主题与GTstudy的 `bible-reformed-atlas-GTstudy`，ID仍为1376927002，没有新建重复仓库。旧GitHub仓库链接由GitHub重定向；Pages应使用上表新路径，不能把仓库重定向等同于Pages路径重定向。旧Vercel域名和两个旧Surge域名继续保留。
+
+## v2.6 更新 · 2026-12-01
+
+- 首页重做为选路与查卷入口，压缩每卷图卡的重复信息。主导航统一为救赎主线、66 卷、专题与信经，桌面和手机使用相同入口。
+- 全景重写为六个历史转折，逐站说明事件、地理文化、圣约推进与相关经文。旧的书卷锚点继续指向 66 卷索引，历史资料与全景序论可展开。
+- 重排律法与救恩的阅读顺序，先读圣经史与核心概念，再核对信条。地理先给历史场景和站内示意，再对照现代底图。
+- 三份信经可逐份切换、遮住正文、逐段揭示；各份正文仍与原存档校验。信经比较与三项联合信条的 CCI 原文入口集中到独立页。
+- 目录标题可直接定位，子层级单独展开。五模式记忆图移到复习位置。取消悬停预取和批量入场动画，延后处理折叠材料内的经文引用。
+- [v2.5.0 恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy/releases/tag/v2.5.0-20261201-before-v2.6)。
 
 ## v2.5 更新 · 2026-12-01
 

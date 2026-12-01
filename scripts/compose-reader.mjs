@@ -30,6 +30,14 @@ const recallData=books.map(b=>({question:`《${b.name}》为什么写？怎样�
 template=template.replace('{{TOC}}',toc).replace('{{HISTORY}}',history).replace('{{DEPTH}}',section(depthHTML,'core-depth')+section(await readFile('content/history.html','utf8'),'covenants')).replace('{{BOOKS}}',rendered).replace('{{CREEDS}}',creedArticles()).replace('</body>',`<script id="recallData" type="application/json">${JSON.stringify(recallData).replaceAll('<','\\u003c')}</script></body>`);
 template=template.replace('<section id="creed-reading" class="chapter">',section(depthHTML,'confession-guide')+'<section id="creed-reading" class="chapter">');
 await writeFile('overview.html',template);await writeFile('study.html',template);
-const clean=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="atlas-version" content="1.7.0"><title>三份信经 · 干净阅读</title><script src="assets/theme-init.js"></script><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/experience.css"></head><body class="clean-reader"><div class="clean-tools"><a href="index.html#creed-reading">← 返回学习主页</a><button type="button" class="experience-placeholder" hidden></button></div><main id="cleanMain"><h1>三份信经</h1><p class="clean-note">干净阅读版 · 正文保持指定来源字词与标点 · 2026-10-22</p>${creedArticles(true)}</main><script src="assets/experience.js" defer></script></body></html>`;
+const clean=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="atlas-version" content="1.7.0"><title>三份信经 · 干净阅读</title>
+<script src="assets/theme-init.js"></script><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/experience.css"></head>
+<body class="clean-reader"><a class="skip-link" href="#cleanMain">跳至正文</a><main id="cleanMain">
+<header class="creed-cover"><h1>三份信经</h1><p>选择一份，从头阅读或逐段背诵。</p></header>
+<div class="creed-choices" role="tablist" aria-label="选择信经" hidden>${creeds.map(c=>`<button id="choose-${c.id}" type="button" role="tab" aria-controls="creed-${c.id}" data-creed-tab>${esc(c.title)}</button>`).join('')}</div>
+<div class="creed-practice" hidden><button type="button" id="maskCleanCreed" aria-pressed="false">遮住正文</button><button type="button" id="revealCleanCreed" disabled>揭示下一段</button><output id="cleanCreedProgress" aria-live="polite"></output></div>
+${creedArticles(true)}
+<footer class="creed-crosslinks"><a href="confessions.html#creeds">比较三份信经</a><a href="confessions.html#confession-guide">三项联合信条</a></footer>
+</main><div class="clean-tools" aria-label="阅读设置"></div><script src="assets/experience.js" defer></script><script src="assets/clean-reader.js" defer></script></body></html>`;
 await writeFile('creeds.html',clean);
 console.log('Composed v1.5: unified homepage, study alias, 66 expanded book guides, 3 verified creed texts.');

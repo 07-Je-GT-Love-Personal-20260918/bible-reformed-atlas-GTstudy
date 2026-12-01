@@ -2,60 +2,98 @@
 (() => {
   const toc = document.querySelector('#bookToc, #tocTree');
   if (toc) {
-    const headings = [...document.querySelectorAll('main h2,main h3,main h4')]
-      .filter(h => !h.closest('.creed-paragraphs,.live-event,.harmony-index,.panorama-excerpt,.panorama-disclosure'));
-    const tree = document.createElement('div');
-    const sourceNav=toc.querySelector('[data-source-nav]')?.cloneNode(true);
-    if(sourceNav)tree.append(sourceNav);
-    const stack = [{level:1, container:tree}];
-    headings.forEach((heading,index) => {
-      const level = Number(heading.tagName.slice(1));
-      const parentSection = heading.closest('section[id], article[id]');
-      const id = heading.id || (level === 2 && parentSection?.id) || 'reading-heading-' + index;
-      if (!heading.id && id !== parentSection?.id) heading.id=id;
-      while (stack.length > 1 && stack.at(-1).level >= level) stack.pop();
-      const detail = document.createElement('details');
-      detail.className='toc-branch';
-      detail.dataset.headingLevel=String(level - 1);
-      const summary = document.createElement('summary');
-      summary.textContent=heading.textContent.trim();
-      const link = document.createElement('a');
-      link.href='#'+id;
-      link.textContent='阅读本节 →';
-      detail.append(summary,link);
-      stack.at(-1).container.append(detail);
-      stack.push({level,container:detail});
-    });
-    if (headings.length) toc.replaceChildren(tree);
-    const controls=document.createElement('div');
-    controls.className='toc-v2-tools';
-    const input=document.createElement('input');
-    input.type='search';input.placeholder='搜索本页目录';input.setAttribute('aria-label','筛选本页目录');
-    const buttons=document.createElement('div');
-    const details=[...toc.querySelectorAll('details')];
-    for(const d of details)if(!d.dataset.headingLevel)d.dataset.headingLevel=String(1+[...ancestors(d)].length);
-    function* ancestors(element){let p=element.parentElement;while(p&&p!==toc){if(p.tagName==='DETAILS')yield p;p=p.parentElement;}}
-    function setDepth(depth) {
-      input.value='';
-      for(const d of details){d.hidden=false;d.open=Number(d.dataset.headingLevel || 1)<=depth;}
-      for(const b of buttons.children)b.setAttribute('aria-pressed',String(Number(b.dataset.depth)===depth));
+    const curated=toc.hasAttribute('data-curated-outline');
+    const tree=document.createElement('ul');
+    tree.className='room-outline';
+    const records=[];
+    if(!curated){
+      const headings=[...document.querySelectorAll('main h2,main h3,main h4')].filter(h=>
+        !h.closest('footer,.creed-paragraphs,.live-event,.harmony-index,.panorama-excerpt,.panorama-disclosure,[data-outline-ignore],[data-reading-map]') &&
+        (h.tagName!=='H4'||h.id));
+      const min=Math.min(2,...headings.filter(h=>h.tagName!=='H4').map(h=>Number(h.tagName[1])));
+      const stack=[{level:0,list:tree}];
+      headings.forEach((heading,index)=>{
+        const level=Math.max(1,Number(heading.tagName[1])-min+1);
+        const holder=heading.closest('section[id],article[id]');
+        const id=heading.id || (holder?.querySelector('h2,h3')===heading ? holder.id : 'outline-section-'+index);
+        if(!heading.id&&id!==holder?.id)heading.id=id;
+        const title=heading.textContent.trim().replace(/^\d{2}\s*[·.、]\s*/,'');
+        while(stack.length>1&&stack.at(-1).level>=level)stack.pop();
+        const parent=stack.at(-1);
+        const item=document.createElement('li');
+        const row=document.createElement('div');row.className='outline-row';
+        const link=document.createElement('a');link.href='#'+id;link.textContent=title;
+        const children=document.createElement('ul');children.id='outline-branch-'+index;
+        const button=document.createElement('button');button.type='button';button.hidden=true;
+        button.className='outline-expand';button.textContent='›';
+        button.setAttribute('aria-label','展开或收起'+title);
+        button.setAttribute('aria-controls',children.id);
+        function expand(open){
+          children.hidden=!open;
+          button.setAttribute('aria-expanded',String(open));
+        }
+        button.addEventListener('click',()=>expand(children.hidden));
+        row.append(link,button);item.append(row,children);
+        parent.list.append(item);
+        if(parent.button)parent.button.hidden=false;
+        const entry={level,item,list:children,button,expand,title,parent};
+        records.push(entry);stack.push(entry);expand(false);
+      });
+      if(records.length){
+        const extra=toc.querySelector('[data-source-nav]')?.cloneNode(true);
+        toc.replaceChildren(tree);
+        if(extra)toc.append(extra);
+      }
+      if(records.length && 'IntersectionObserver' in window){
+        const titles=new Map(records.map((entry,i)=>[headings[i],entry.item.querySelector('a')]));
+        let selected;
+        const spy=new IntersectionObserver(entries=>{
+          const entry=entries.find(value=>value.isIntersecting);
+          if(!entry)return;
+          const next=titles.get(entry.target);
+          if(next!==selected){selected?.removeAttribute('aria-current');next?.setAttribute('aria-current','location');selected=next;}
+        },{rootMargin:'-15% 0px -64% 0px'});
+        headings.filter(h=>h.tagName==='H2').forEach(h=>spy.observe(h));
+      }
     }
-    for (const [label,depth] of [['一级',0],['二级',1],['三级',2],['全开',99]]) {
-      const button=document.createElement('button');
-      button.type='button';button.textContent=label;button.dataset.depth=depth;
-      button.addEventListener('click',()=>setDepth(depth));
-      buttons.append(button);
+    const details=curated?[...toc.querySelectorAll('details')]:[];
+    if(records.length||details.length){
+      const controls=document.createElement('div');controls.className='toc-v2-tools';
+      const search=document.createElement('input');
+      search.type='search';search.placeholder='查找本页小节';search.setAttribute('aria-label','筛选本页目录');
+      const buttons=document.createElement('div');
+      const levels=[['一级',1],['二级',2],['三级',3],['全开',9]];
+      if(curated){search.hidden=true;levels.splice(2,1);}
+      let depth=1;
+      function setDepth(next){
+        depth=next;
+        search.value='';
+        records.forEach(entry=>{entry.item.hidden=false;entry.expand(entry.level<next);});
+        details.forEach(d=>{d.open=next>1;});
+        for(const b of buttons.children)b.setAttribute('aria-pressed',String(Number(b.dataset.depth)===next));
+      }
+      levels.forEach(([label,level])=>{
+        const button=document.createElement('button');button.type='button';button.textContent=label;
+        button.dataset.depth=String(level);
+        button.addEventListener('click',()=>setDepth(level));
+        buttons.append(button);
+      });
+      search.addEventListener('input',()=>{
+        const query=search.value.trim().toLowerCase();
+        if(!query){setDepth(depth);return;}
+        const shown=new Set();
+        records.filter(entry=>entry.title.toLowerCase().includes(query)).forEach(entry=>{
+          for(let branch=entry;branch?.item;branch=branch.parent)shown.add(branch);
+        });
+        records.forEach(entry=>{entry.item.hidden=!shown.has(entry);entry.expand(shown.has(entry));});
+      });
+      controls.append(search,buttons);toc.before(controls);setDepth(1);
     }
-    input.addEventListener('input',()=>{
-      const query=input.value.trim().toLowerCase();
-      for(const d of [...details].reverse()){
-        const found=!query||d.textContent.toLowerCase().includes(query);
-        d.hidden=!found;
-        if(query&&found)d.open=true;
+    toc.addEventListener('click',event=>{
+      if(matchMedia('(max-width:800px)').matches&&event.target.closest('a[href^="#"]')){
+        document.querySelector('.book-toc-toggle[aria-expanded="true"]')?.click();
       }
     });
-    controls.append(input,buttons);toc.before(controls);
-    setDepth(matchMedia("(max-width: 800px)").matches?0:1);
   }
 
   const prefix=location.pathname.includes('/books/')?'../':'';

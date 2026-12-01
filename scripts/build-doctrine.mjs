@@ -52,11 +52,6 @@ ${stations.map(([label,place,refs,copy,geo],index) => `<article id="study-stop-$
 
 const body =
   section('what-changes','从西奈读到新约','⌖',`<p>先读神的拯救如何引出顺服，再读基督怎样成全圣约应许。三个节点可连到本站已有的历史、文化与离线示意图。</p>${route}`,'拯救 → 立约 → 成全') +
-  section('five-solas','五大唯独','▤',`<p><strong>从哪里知道、从谁而来、靠谁成就、怎样领受、归谁荣耀？</strong> 五个问题把改教的主张放在各自的位置。</p>${deck(solas.map(([id,icon,label,latin,key,ref,body,conf]) => card(id,icon,label,latin+' · '+key,ref,body,conf)))}${recall('恩典与信心各回答什么？','恩典回答救恩由谁白白赐下。信心回答罪人怎样领受基督。连读弗2:8–10与罗4:4–8。')}`, '准则 · 源头 · 中保 · 领受 · 目的') +
-  section('dort-points','多特五要点与 TULIP','✿',`<div class="doctrine-contrast"><strong>多特原书</strong><span>拣选 → 救赎 → 败坏与归正 → 保守</span><strong>英语记忆顺序</strong><span>T → U → L → I → P</span></div>
-    <p>多特信经回应五项救恩争议，第三与第四项合在一部。五大唯独说明权柄与救恩的根基。TULIP 集中于人的处境、神的拣选、赎罪的果效、归正与坚忍。</p>
-    ${deck(dort.map(([id,icon,label,key,ref,body,conf]) => card(id,icon,label,key,ref,body,conf)))}
-    ${recall('怎样一句话讲清「特定救赎」？','同时记住三个尺度：基督献祭的无限价值、福音传给万民的命令、基督之死实际救赎属祂之人的果效。')}`, '无能 · 拣选 · 救赎 · 恩召 · 保守') +
   section('what-is-law','律法怎样叫人知罪，又引导顺服？','⚖',`<p>读「律法」先问它指什么。经文可以指摩西五经、神的诫命，或摩西之约的安排。把历史位置和段落所问的问题连起来。</p>
     ${deck(law.map(([id,icon,label,ref,body]) => card(id,icon,label,'',ref,body)))}
     ${studyTable([
@@ -70,7 +65,12 @@ const body =
       ['保罗 × 雅各','罗4:1–8；雅2:14–26；创15:6；创22:1–18','神如何算人为义 × 活信心如何显明','亚伯拉罕先蒙神算为义，后来献以撒，顺服显明他信靠神。'],
     ])}
     ${recall('用十五秒把五个词串起来。','恩典是神白白施恩。救恩是祂在基督里所作的拯救。称义关乎地位，成圣关乎更新，果子是在生活中显出来的感恩。')}`, '根基 · 地位 · 更新 · 果效') +
+  section('five-solas','五大唯独','▤',`<p><strong>从哪里知道、从谁而来、靠谁成就、怎样领受、归谁荣耀？</strong> 五个问题把改教的主张放在各自的位置。</p>${deck(solas.map(([id,icon,label,latin,key,ref,body,conf]) => card(id,icon,label,latin+' · '+key,ref,body,conf)))}${recall('恩典与信心各回答什么？','恩典回答救恩由谁白白赐下。信心回答罪人怎样领受基督。连读弗2:8–10与罗4:4–8。')}`, '准则 · 源头 · 中保 · 领受 · 目的') +
+  section('dort-points','多特五要点与 TULIP','✿',`<div class="doctrine-contrast"><strong>多特原书</strong><span>拣选 → 救赎 → 败坏与归正 → 保守</span><strong>英语记忆顺序</strong><span>T → U → L → I → P</span></div>
+    <p>多特信经回应五项救恩争议，第三与第四项合在一部。五大唯独说明权柄与救恩的根基。TULIP 集中于人的处境、神的拣选、赎罪的果效、归正与坚忍。</p>
+    ${deck(dort.map(([id,icon,label,key,ref,body,conf]) => card(id,icon,label,key,ref,body,conf)))}
+    ${recall('怎样一句话讲清「特定救赎」？','同时记住三个尺度：基督献祭的无限价值、福音传给万民的命令、基督之死实际救赎属祂之人的果效。')}`, '无能 · 拣选 · 救赎 · 恩召 · 保守') +
   section('doctrine-sources','出处与信条','◇',`<p>经文释读、记忆提示与流程由本站编写。可从对应条目进入 CCI 的信条原文入口，再回到经文复读。</p>
     <ul><li><a href="overview.html#confession-guide">三项联合信条原文入口与导读</a></li><li><a href="creeds.html">三份普世信经干净阅读与背诵</a></li><li><a href="overview.html#creeds">三份信经深度对比</a></li></ul>`, '继续对读');
 
-await studyPage('doctrine','律法与救恩','五大唯独与多特五要点各回答什么？从西奈读到新约，再分清称义、成圣和果子。',body);
+await studyPage('doctrine','律法与救恩','从西奈到新约，依次读律法的作用、称义与成圣，再核对五大唯独和多特五要点。',body);

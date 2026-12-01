@@ -135,3 +135,40 @@ for entry in source['entries']:
         assert ('id="panorama-recall"' in text)==any(b['kind']=='reflection' for b in blocks)
 assert len(flow)==79
 print('Continuous edition: all 79 readings in their native study pages, with source order retained.')
+
+
+class CreedReader(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.creed = None
+        self.paragraph = None
+        self.texts = {}
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'article' and 'data-creed' in attrs:
+            self.creed = attrs['data-creed']
+            self.texts[self.creed] = []
+        if self.creed and tag == 'p' and 'data-paragraph' in attrs:
+            self.paragraph = []
+
+    def handle_data(self, data):
+        if self.paragraph is not None:
+            self.paragraph.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'p' and self.paragraph is not None:
+            self.texts[self.creed].append(''.join(self.paragraph))
+            self.paragraph = None
+        if tag == 'article':
+            self.creed = None
+
+reader = CreedReader()
+reader.feed((public/'creeds.html').read_text(encoding='utf-8'))
+expected = json.loads((root/'assets/creeds.json').read_text(encoding='utf-8'))
+assert reader.texts == {creed['id']: creed['paragraphs'] for creed in expected}
+overview = (public/'overview.html').read_text(encoding='utf-8')
+assert overview.count('class="journey-phase"') == 6 and 'class="book-card"' not in overview
+for source_page in ('creeds.html','confessions.html','overview.html'):
+    assert 'confession' in (public/source_page).read_text(encoding='utf-8'), source_page
+print('Creed reader: all three original paragraph sets match the verified archives.')

@@ -81,6 +81,7 @@ const body = `
     <figure class="geo-hero-image"><img src="assets/geo/galilee.webp" width="960" height="320" alt="加利利湖边的木船、渔网与村落示意" decoding="async"><figcaption>加利利湖的渔业场景 · 想象复原</figcaption></figure>
   </div>
 </section>
+${chapters}
 <section class="chapter geo-live" id="live-map">
   <h2>对照现代地图</h2>
   <p>现代地名和边界随底图显示。先读下方站内示意，再开启实时底图查看今日地形与距离。</p>
@@ -89,9 +90,9 @@ const body = `
     <label>看哪个地点<select id="geo-place">${scenes[0].places.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select></label>
     <label>实时底图来源<select id="geo-provider"><option value="carto">CARTO 浅色地理</option><option value="osm">OpenStreetMap 街道</option><option value="topo">OpenTopoMap 地形</option><option value="esri">Esri 卫星影像</option></select></label>
   </div>
-  <div class="geo-map-summary"><p id="geo-location">哈兰 · 36.86°N, 39.03°E</p><a id="geo-local" href="#promise">查看本站示意 ↓</a></div>
+  <div class="geo-map-summary"><p id="geo-location">哈兰 · 36.86°N, 39.03°E</p><a id="geo-local" href="#promise">返回历史示意</a></div>
   <div class="geo-actions"><button type="button" id="geo-load">加载实时底图</button><button type="button" id="geo-close" hidden>收起底图</button></div>
-  <p id="geo-status" role="status">底图会在点击后联网。下方六幅站内示意不调用地图服务。</p>
+  <p id="geo-status" role="status">底图会在点击后联网。六幅站内示意不调用地图服务。</p>
   <div class="geo-online" id="geo-online" hidden>
     <div class="geo-tiles" id="geo-tiles" role="img" aria-label="现代地理底图"><div id="geo-layer" aria-hidden="true"></div><span class="geo-pin" aria-hidden="true">⌖</span></div>
     <div class="geo-actions" aria-label="地图缩放"><button type="button" id="geo-minus" aria-label="缩小地图">−</button><output id="geo-zoom">7</output><button type="button" id="geo-plus" aria-label="放大地图">＋</button></div>
@@ -99,9 +100,9 @@ const body = `
   </div>
   <div class="geo-external"><a id="geo-osm" href="https://www.openstreetmap.org/?mlat=36.86&amp;mlon=39.03#map=9/36.86/39.03" target="_blank" rel="noopener">OpenStreetMap ↗</a><a id="geo-google" href="https://www.google.com/maps/search/?api=1&amp;query=36.86%2C39.03" target="_blank" rel="noopener">Google Maps ↗</a><a id="geo-esri" href="https://www.arcgis.com/apps/instant/basic/index.html?appid=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Esri World Imagery ↗</a></div>
 </section>
-${chapters}
+
 <section class="chapter" id="geo-deep-study">
-  <h2>沿故事线，研读四个关键转折</h2>
+  <h2>用四个案例核对读法</h2>
   <p>每组先钉住地点与时代，再比较经文怎样解释事件。点带虚线的经文可就地读原文。</p>
   <div class="geo-case-list">${caseCards}</div>
 </section>

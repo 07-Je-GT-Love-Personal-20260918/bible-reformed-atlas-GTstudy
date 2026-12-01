@@ -23,9 +23,9 @@ function prepare(anchor, segments) {
 
 function decorate(node) {
   if (!node.isConnected || visited.has(node)) return;
-  visited.add(node);
   const element = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
-  if (element.closest(ignore)) return;
+  if (element.closest(ignore) || element.closest('details:not([open])')) return;
+  visited.add(node);
   const existing = element.closest('a');
   if (existing) {
     if (!/^https:\/\/(www\.)?esv\.org\/(?!resources\/)/i.test(existing.href)) return;
@@ -71,7 +71,7 @@ function schedule() {
 
 function queue(node) {
   if (node.nodeType === Node.TEXT_NODE && !visited.has(node)) pending.add(node);
-  if (node.nodeType === Node.ELEMENT_NODE && !node.closest(ignore)) pending.add(node);
+  if (node.nodeType === Node.ELEMENT_NODE && !node.closest(ignore+',details:not([open])')) pending.add(node);
   schedule();
 }
 
@@ -91,7 +91,7 @@ function flush(deadline) {
       else walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
         acceptNode(candidate) {
           if (candidate.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
-          if (candidate.matches(ignore)) return NodeFilter.FILTER_REJECT;
+          if (candidate.matches(ignore+',details:not([open])')) return NodeFilter.FILTER_REJECT;
           return candidate.matches('a') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
         }
       });
@@ -204,6 +204,10 @@ function requestPosition() {
 
 createReader();
 queue(root);
+root.addEventListener('toggle',event=>{
+  const disclosure=event.target;
+  if(disclosure instanceof HTMLDetailsElement&&disclosure.open)queue(disclosure);
+},true);
 new MutationObserver(records => {
   for (const record of records) {
     if (record.target.closest?.(ignore)) continue;

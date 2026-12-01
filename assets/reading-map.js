@@ -16,8 +16,19 @@
   panel.className = 'reading-map-panel';
 
   function collect() {
+    const stages=[...root.querySelectorAll('.journey-phase')];
+    if(stages.length){
+      const keys=['背约','万族得福','先拯救，后颁诫','背约与新约','中保成全','见证与新造'];
+      const topics=['起初与列祖','出埃及到归回','基督与教会'];
+      stages.forEach((stage,i)=>{
+        const title=stage.querySelector('h3').textContent;
+        rows.push({title,short:title,key:keys[i],href:'#'+stage.id,icon:symbols[i],
+          topic:topics[Math.floor(i/2)],color:groupColors[Math.floor(i/2)],major:true});
+      });
+      return;
+    }
     for (const heading of root.querySelectorAll('h2,h3')) {
-      if (heading.closest('[data-reading-map],nav,footer,.creed-paragraphs,.live-event,.panorama-disclosure,.harmony-index')) continue;
+      if (heading.closest('[data-reading-map],nav,footer,.creed-paragraphs,.live-event,.panorama-disclosure,.harmony-index,[data-outline-ignore]')) continue;
       const major = heading.tagName === 'H2';
       if (major) { group++; itemCount = 0; }
       const parent = heading.closest('section[id], article[id]');
