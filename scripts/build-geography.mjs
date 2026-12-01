@@ -129,6 +129,9 @@ ${chapters}
     <track kind="captions" label="中文说明" srclang="zh" src="assets/geo/story.vtt">
     <a href="assets/geo/story.mp4">打开复习视频</a>
   </video>
+  <div class="geo-video-chapters" aria-label="跳到视频章节">
+    ${scenes.map((s,i)=>`<button type="button" data-video-start="${i*10}"><span aria-hidden="true">${s.icon}</span> ${escape(s.title)}</button>`).join('')}
+  </div>
   <details class="geo-recall"><summary>阅读视频讲解稿</summary><ol>${scenes.map(s=>`<li><b>${s.title}</b><p>${escape(s.story)}</p></li>`).join('')}</ol></details>
 </section>
 <section class="chapter" id="geo-sources">

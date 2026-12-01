@@ -8,6 +8,7 @@ await import('./build-nt-atlas.mjs');
 await import('./build-v2-home.mjs');
 await import('./build-geography.mjs');
 await import('./build-panorama.mjs');
+await import('./build-doctrine.mjs');
 await import('./enhance-v2.mjs');
 await import('./install-scripture-reader.mjs');
 const destination=resolve('dist');

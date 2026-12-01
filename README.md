@@ -1,6 +1,6 @@
 # 整本圣经 · 救赎历史与逐卷深读
 
-**整本圣经-20261130-v2.4.0-GTstudy**
+**整本圣经-20261201-v2.5.0-GTstudy**
 
 默认首页直接显示全部66卷；全景位于第二入口。欧陆改革宗、救赎历史、圣约神学与圣经神学为整体框架。
 
@@ -9,13 +9,23 @@
 | 平台 | 公开地址 |
 | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/bible-reformed-atlas-GTstudy/ |
-| Vercel | https://bible-reformed-atlas-20261130-v2-4-gtstudy.vercel.app/ |
-| Surge | https://bible-reformed-atlas-20261130-v2-4-gtstudy.surge.sh/ |
+| Vercel | https://bible-reformed-atlas-20261201-v2-5-gtstudy.vercel.app/ |
+| Surge | https://bible-reformed-atlas-20261201-v2-5-gtstudy.surge.sh/ |
 | GitHub 源码 | https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy |
 
 仓库已按要求改名为仅含主题与GTstudy的 `bible-reformed-atlas-GTstudy`，ID仍为1376927002，没有新建重复仓库。旧GitHub仓库链接由GitHub重定向；Pages应使用上表新路径，不能把仓库重定向等同于Pages路径重定向。旧Vercel域名和两个旧Surge域名继续保留。
 
+## v2.5 更新 · 2026-12-01
+
+- 直接在 GTstudy v2.4.0 上开发。新增「律法与救恩」专题，沿着从西奈到新约的历史线对读五大唯独、多特五要点、律法、恩典、称义、成圣和善工，并配主动回忆题。
+- 全景、逐卷、比较、地理及信经阅读页沿用原来的内容、锚点和经文弹层。按页面目录生成五模式记忆地图，打开地图时才生成图块；地理复习视频支持直接跳到六个场景。
+- 顶栏可收为细线，回到顶部或点细线可以恢复。右下角改为纵向线形图标，保留原有前进、后退、到顶、到底、首页与笔记动作。改进主题和笔记样式，旧设备的笔记照原路径读取。
+- 原文参考说明集中到页末。既有三份信经阅读与背诵、三项联合信条 CCI 原文入口、66 卷精读及刘道顺全景资料保持可访问。
+- [v2.4.0 更新前恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy/releases/tag/v2.4.0-20261201-before-v2.5)。
+
 ## v2.4 更新 · 2026-11-30
+
+- 历史地址见 [v2.4.0 发布记录](https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy/releases/tag/v2.4.0-20261130)。
 
 - 在 170 个发布页面接入经文弹层。正文中的标准引用支持整章、单节、连续与分散范围。再点同一处、按 Esc 或使用关闭按钮均可收起。弹层从香港圣经公会授权的信望爱阅读器加载简体《和合本修订版2010》，定位到所引节数，并提供同段的 YouVersion 阅读入口。
 - 地理页增加四条按故事线研读的路线。每条连接地图、时代、文化、上下文、圣约与信条，最后用一个问题主动回忆。增加 Esri 卫星影像，与 CARTO、OpenStreetMap 和 OpenTopoMap 一同支持按需加载及失败换源。

@@ -210,3 +210,19 @@ fetch('assets/geo/scenes.json').then(response => {
 }).catch(() => {
   status.textContent = '场景索引暂未载入。可继续读本站图解，或使用下面的地图链接。';
 });
+
+const video = document.querySelector('.geo-video');
+if (video) {
+  let cue;
+  video.addEventListener('loadedmetadata', () => {
+    if (cue !== undefined) video.currentTime = cue;
+    cue = undefined;
+  });
+  document.querySelector('.geo-video-chapters')?.addEventListener('click', event => {
+    const button = event.target.closest('[data-video-start]');
+    if (!button) return;
+    cue = Number(button.dataset.videoStart);
+    if (video.readyState > 0) { video.currentTime = cue; cue = undefined; }
+    video.play().catch(() => {});
+  });
+}

@@ -31,14 +31,37 @@ if (mapEntries[f]) {
   else html = html.replace(/(<header class="reader-hero"[\s\S]*?<\/header>)/, '$1'+link);
 }
 if(f==='index.html') html=html.replace('</h1>', '</h1><p class="geo-related"><a href="geography.html">⌖ 地理、历史与文化 · 图解、实时底图与复习视频 →</a></p>');
-html = html.replace(/<meta name="atlas-version" content="[^"]+">/, '<meta name="atlas-version" content="2.4.0">')
-  .replaceAll('v2.0.0 · 2026-10-23','v2.4.0 · 2026-11-30')
-  .replaceAll('2026-10-23 · v2.0','2026-11-30 · v2.4')
-  .replace(/GTstudy v2\.0(?!\d)/g, 'GTstudy v2.4');
+html = html.replace(/<meta name="atlas-version" content="[^"]+">/, '<meta name="atlas-version" content="2.5.0">')
+  .replaceAll('v2.0.0 · 2026-10-23','v2.5.0 · 2026-12-01')
+  .replaceAll('2026-10-23 · v2.0','2026-12-01 · v2.5')
+  .replace(/GTstudy v2\.0(?!\d)/g, 'GTstudy v2.5');
 if(f==='geography.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css"></head>').replace('</body>','<script type="module" src="assets/geo/maps.js"></script></body>');
 else if(mapEntries[f]||f==='index.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css"></head>');
-html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/navigation.css"></head>`).replace('</body>',`<script src="${prefix}assets/navigation.js" defer></script></body>`);
-if(f==='index.html') html=html.replace('</h1>','</h1><p class="geo-related"><a href="panorama.html">▤ 新旧约全景 · 选一卷开始读 →</a></p>');
+html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/navigation.css"></head>`).replace('</body>',`<script src="${prefix}assets/navigation.js?v=2.5" defer></script></body>`);
+if(f==='index.html') html=html.replace('</h1>','</h1><a class="doctrine-home" href="doctrine.html">◇ 律法与救恩速读 →</a><p class="geo-related"><a href="panorama.html">▤ 新旧约全景 · 选一卷开始读 →</a></p>');
+const provenance = [];
+if(html.includes('data-source-block=')){
+  provenance.push(`<p>刘道顺牧师《新旧约圣经全景》。本站按篇章连续排版，核对段落、原书页码和原始文件。<a href="${prefix}assets/panorama/original.pdf">阅读原始 PDF ↗</a></p>`);
+}
+if(f==='creeds.html'){
+  html=html.replace(/<p class="creed-source">[\s\S]*?<\/p>/g, source=>{provenance.push(source);return '';});
+}
+if(['overview.html','study.html'].includes(f)){
+  html=html.replace(/<p(?: class="editor-note")?>[^<]*(?:逐字引文|全文转载授权)[^<]*<\/p>/g, source=>{provenance.push(source);return '';});
+}
+if(provenance.length) html=html.replace('</main>', '<details class="reader-source-note"><summary>关于本页原文与来源</summary>'+provenance.join('')+'</details></main>');
+const map = `<details class="reading-map" data-reading-map${f==='doctrine.html'?' open':''}><summary><span aria-hidden="true">⌘</span> 本页记忆地图</summary></details>`;
+const mainIndex = html.indexOf('<main');
+if(mainIndex !== -1){
+  const end = html.indexOf('</main>',mainIndex);
+  const inside = html.slice(mainIndex,end);
+  const hero = inside.indexOf('</header>');
+  const at = mainIndex + (hero>=0 ? hero+9 : inside.indexOf('>')+1);
+  html = html.slice(0,at)+map+html.slice(at);
+}
+html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/reading-upgrade.css?v=2.5"></head>`)
+  .replace('</body>',`<script src="${prefix}assets/reading-map.js?v=2.5" defer></script></body>`);
+html=html.replace(/assets\/(atlas-v2|experience)\.js" defer/g, 'assets/$1.js?v=2.5" defer');
 await writeFile(f,html);
 }
 console.log('v2 shell applied: unified ordered navigation, 66 enriched readers and132 evidence links.');
