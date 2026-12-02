@@ -172,3 +172,20 @@ assert overview.count('class="journey-phase"') == 6 and 'class="book-card"' not 
 for source_page in ('creeds.html','confessions.html','overview.html'):
     assert 'confession' in (public/source_page).read_text(encoding='utf-8'), source_page
 print('Creed reader: all three original paragraph sets match the verified archives.')
+
+cuv_dir=public/'assets'/'scripture-cuv'
+cuv_source=json.loads((cuv_dir/'source.json').read_text(encoding='utf-8'))
+assert set(cuv_dir.glob('*.json'))=={cuv_dir/'source.json', *(cuv_dir/f'{code}.json' for code in cuv_source['books'])}
+assert cuv_source['license']=='Public Domain' and len(cuv_source['books'])==66
+for code,count in cuv_source['books'].items():
+    chapters=json.loads((cuv_dir/f'{code}.json').read_text(encoding='utf-8'))
+    assert sum(len(verses) for verses in chapters.values())==count, code
+    assert all(verses and all(text for text in verses.values()) for verses in chapters.values()), code
+assert sum(cuv_source['books'].values())==31021
+atlas=(public/'geography.html').read_text(encoding='utf-8')
+assert 'id="geo-basemap"' in atlas and 'id="geo-map-scenes"' in atlas
+assert atlas.count('id="live-map"')==1
+routes=json.loads((root/'data'/'reading-routes.json').read_text(encoding='utf-8'))
+assert len(routes)==5 and sum(len(route['stops']) for route in routes)==16
+assert all(len(route['thread'])==len(route['stops']) for route in routes)
+print('Same-origin reader: 66 books, 31,021 source records. Local atlas and 16 route stops verified.')

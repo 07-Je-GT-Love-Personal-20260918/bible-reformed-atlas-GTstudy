@@ -64,7 +64,10 @@ function renderRoute(route) {
       <div><p class="route-category">${esc(route.category)}</p><h2>${esc(route.question)}</h2></div>
     </header>
     <p class="route-answer"><strong>${esc(route.answer)}</strong></p>
-    <ol class="route-rail" aria-label="三个研读节点">${route.stops.map((stop, i) => renderStop(stop, route.id, i)).join('')}</ol>
+    <nav class="evidence-flow" aria-label="本路线证据线">
+      ${route.thread.map((label, i) => `<a href="#${route.id}-${i + 1}"><span>${String(i + 1).padStart(2, '0')}</span><strong>${esc(label)}</strong></a>`).join('')}
+    </nav>
+    <ol class="route-rail" aria-label="研读节点">${route.stops.map((stop, i) => renderStop(stop, route.id, i)).join('')}</ol>
     <aside class="route-synthesis"><strong>连起来看</strong><p>${esc(route.contrast)}</p></aside>
     <div class="route-practice">
       <h3>合上正文，自己说一遍</h3>
@@ -78,21 +81,21 @@ function renderRoute(route) {
 
 const sources = `<details class="reader-source-note route-sources">
   <summary>信条核对与历史资料</summary>
-  <p>各路线为编辑释读。经文以链接或弹窗核对，信条译文请按题号、条号查看 CCI 原文。</p>
+  <p>各路线为编辑释读。站内弹窗提供公版简体和合本，修订版可另行打开。信条译文请按题号、条号查看 CCI 原文。</p>
   <dl>${routes.map(route => `<div><dt>${esc(route.category)}</dt><dd class="route-links">${route.check.map(link).join('')}</dd></div>`).join('')}</dl>
   <p><a href="confessions.html">三大信经与三项联合信条索引 ${icon('arrow')}</a></p>
 </details>`;
 await studyPage(
   'reading-routes',
-  '沿着经文，读懂四个关键问题',
-  '每条路线串起三处经文。先看各段解决什么问题，再用自己的话把它们连起来。',
+  '沿着经文，读懂五个关键问题',
+  '先看证据线，再读各段经文怎样推进，最后用自己的话把它们连起来。',
   index + routes.map(renderRoute).join('') + sources,
   {bodyClass: 'routes-page'}
 );
 const routePage = await readFile('reading-routes.html', 'utf8');
 await writeFile('reading-routes.html', routePage
-  .replace('</head>', '<link rel="stylesheet" href="assets/reading-routes.css?v=2.7"></head>')
-  .replace('</body>', '<script src="assets/reading-routes.js?v=2.7" defer></script></body>'));
+  .replace('</head>', '<link rel="stylesheet" href="assets/reading-routes.css?v=2.8"></head>')
+  .replace('</body>', '<script src="assets/reading-routes.js?v=2.8" defer></script></body>'));
 
 const returnLinks = new Map();
 for (const route of routes) {

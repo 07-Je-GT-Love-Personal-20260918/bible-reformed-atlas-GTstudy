@@ -1,9 +1,11 @@
-import {readFile, writeFile} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
 import {esc, studyPage} from './study-shell.mjs';
 
 const scenes = JSON.parse((await readFile('data/geo-scenes.json', 'utf8')).replace(/^\uFEFF/, ''));
 const cases = JSON.parse(await readFile('data/geo-study-cases.json', 'utf8'));
 const land = JSON.parse(await readFile('data/geo-land.json', 'utf8'));
+const basemap = JSON.parse(await readFile('data/geo-basemap.json', 'utf8'));
+const mapIndex = scenes.map(({id,title,places,color,era,refs})=>({id,title,places,color,era,refs}));
 const escape = esc;
 const sceneOptions = scenes.map(s => `<option value="${s.id}">${s.icon} ${s.title}</option>`).join('');
 
@@ -73,7 +75,7 @@ const caseCards = cases.map((item, index) => `
 const body = `
 <section class="chapter" id="geo-start">
   <h2>循着六个场景读全书</h2>
-  <p class="geo-jump"><a href="#geo-deep-study">✦ 按故事线研读四个案例 ↓</a></p>
+  <p class="geo-jump"><a href="#live-map">⌖ 打开互动地图 ↓</a> · <a href="#geo-deep-study">✦ 按故事线研读案例 ↓</a></p>
   <div class="geo-hero">
     <div><p>先用地点记住故事，再问地理和文化怎样影响人物的选择，最后用经文解释神如何守约。</p>
     <ol class="geo-timeline">${scenes.map(s=>`<li style="--scene:${s.color}"><a href="#${s.id}"><span aria-hidden="true">${s.icon}</span><strong>${s.title}</strong><small>${s.era}</small></a></li>`).join('')}</ol>
@@ -81,26 +83,41 @@ const body = `
     <figure class="geo-hero-image"><img src="assets/geo/galilee.webp" width="960" height="320" alt="加利利湖边的木船、渔网与村落示意" decoding="async"><figcaption>加利利湖的渔业场景 · 想象复原</figcaption></figure>
   </div>
 </section>
-${chapters}
 <section class="chapter geo-live" id="live-map">
-  <h2>对照现代地图</h2>
-  <p>现代地名和边界随底图显示。先读下方站内示意，再开启实时底图查看今日地形与距离。</p>
+  <h2>地图上读救赎历史</h2>
+  <p>选一个时代，沿编号看迁徙、归回或宣教的地点。站内地理底图随页打开，街道和卫星图可另行加载。</p>
   <div class="geo-fields">
-    <label>读哪个场景<select id="geo-scene">${sceneOptions}</select></label>
-    <label>看哪个地点<select id="geo-place">${scenes[0].places.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select></label>
-    <label>实时底图来源<select id="geo-provider"><option value="carto">CARTO 浅色地理</option><option value="osm">OpenStreetMap 街道</option><option value="topo">OpenTopoMap 地形</option><option value="esri">Esri 卫星影像</option></select></label>
+    <label>历史场景<select id="geo-scene">${sceneOptions}</select></label>
+    <label>定位<select id="geo-place">${scenes[0].places.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select></label>
+    <label>联网底图<select id="geo-provider"><option value="auto">自动选择</option><option value="street">Esri 街道地形</option><option value="esri">Esri 卫星影像</option><option value="carto">CARTO 浅色地图</option><option value="osm">OpenStreetMap 街道</option></select></label>
   </div>
-  <div class="geo-map-summary"><p id="geo-location">哈兰 · 36.86°N, 39.03°E</p><a id="geo-local" href="#promise">返回历史示意</a></div>
-  <div class="geo-actions"><button type="button" id="geo-load">加载实时底图</button><button type="button" id="geo-close" hidden>收起底图</button></div>
-  <p id="geo-status" role="status">底图会在点击后联网。六幅站内示意不调用地图服务。</p>
-  <div class="geo-online" id="geo-online" hidden>
-    <div class="geo-tiles" id="geo-tiles" role="img" aria-label="现代地理底图"><div id="geo-layer" aria-hidden="true"></div><span class="geo-pin" aria-hidden="true">⌖</span></div>
-    <div class="geo-actions" aria-label="地图缩放"><button type="button" id="geo-minus" aria-label="缩小地图">−</button><output id="geo-zoom">7</output><button type="button" id="geo-plus" aria-label="放大地图">＋</button></div>
-    <p id="geo-credit" class="geo-credit"></p>
+  <div class="geo-map-summary"><p id="geo-location">哈兰 · 36.86°N, 39.03°E</p><a id="geo-local" href="#promise">读该场景的历史与经文</a></div>
+  <div class="geo-online" id="geo-online">
+    <div class="geo-tiles" id="geo-tiles" tabindex="0" role="region" aria-label="地图，可用方向键平移">
+      <svg id="geo-basemap" viewBox="36600 23800 4000 2600" aria-hidden="true">
+        <path class="geo-land" d="${basemap.paths.land}" fill-rule="evenodd"/>
+        <path class="geo-lakes" d="${basemap.paths.lakes}" fill-rule="evenodd"/>
+        <path class="geo-rivers" d="${basemap.paths.rivers}"/>
+      </svg>
+      <div id="geo-layer" aria-hidden="true"></div>
+      <svg id="geo-markers" aria-hidden="true"></svg>
+      <span class="geo-north" aria-hidden="true">↑ 北</span>
+    </div>
+    <div class="geo-map-reading"><strong id="geo-era">${escape(scenes[0].era)}</strong><p id="geo-references" class="reference">${escape(scenes[0].refs)}</p></div>
+    <ol id="geo-marker-list" aria-label="地图编号对应的地点"></ol>
+    <div class="geo-actions" aria-label="地图工具">
+      <button type="button" id="geo-minus" aria-label="缩小地图">−</button><output id="geo-zoom" aria-label="缩放级别">6</output><button type="button" id="geo-plus" aria-label="放大地图">＋</button>
+      <button type="button" id="geo-fit">显示整段路线</button>
+      <button type="button" id="geo-load">联网加载底图</button><button type="button" id="geo-close" hidden>切回站内底图</button>
+    </div>
+    <p id="geo-status" role="status">正在显示站内区域地图。</p>
+    <p id="geo-credit" class="geo-credit"><a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/">底图数据 · Natural Earth</a> · 编号表示经文地点，路线与古代边界以专题说明为准。</p>
   </div>
+  <script id="geo-map-scenes" type="application/json">${JSON.stringify(mapIndex).replaceAll('<', '\u003c')}</script>
   <div class="geo-external"><a id="geo-osm" href="https://www.openstreetmap.org/?mlat=36.86&amp;mlon=39.03#map=9/36.86/39.03" target="_blank" rel="noopener">OpenStreetMap ↗</a><a id="geo-google" href="https://www.google.com/maps/search/?api=1&amp;query=36.86%2C39.03" target="_blank" rel="noopener">Google Maps ↗</a><a id="geo-esri" href="https://www.arcgis.com/apps/instant/basic/index.html?appid=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Esri World Imagery ↗</a></div>
 </section>
 
+${chapters}
 <section class="chapter" id="geo-deep-study">
   <h2>用四个案例核对读法</h2>
   <p>每组先钉住地点与时代，再比较经文怎样解释事件。点带虚线的经文可就地读原文。</p>
@@ -146,5 +163,4 @@ ${chapters}
   </ul>
 </section>`;
 
-await studyPage('geography', '圣经地理、历史与文化', '从列祖迁徙到使徒入罗马。六幅站内图、四种实时底图、一条救赎故事线。', body);
-await writeFile('assets/geo/scenes.json', JSON.stringify(scenes.map(({id,title,places})=>({id,title,places}))));
+await studyPage('geography', '圣经地理、历史与文化', '从列祖迁徙到使徒入罗马。用历史场景、站内互动地图和经文，追踪六段救赎历史。', body);

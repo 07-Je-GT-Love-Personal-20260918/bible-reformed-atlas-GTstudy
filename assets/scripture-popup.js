@@ -1,4 +1,4 @@
-import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js';
+import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.8';
 
 const root = document.querySelector('main') || document.body;
 const context = scriptureBooks[Number(document.documentElement.dataset.scriptureBook) - 1];
@@ -102,8 +102,9 @@ function flush(deadline) {
   schedule();
 }
 
-let active, panel, heading, closeButton, ranges, selector, pages, source, simple, status;
-let segments, frame, timeout, requested = false;
+let active, panel, heading, closeButton, ranges, selector, verses, source, simple, status, retry;
+let segments, reading, requested = false;
+const openBooks = new Map();
 
 function createReader() {
   panel = document.createElement('aside');
@@ -112,55 +113,93 @@ function createReader() {
   panel.setAttribute('aria-labelledby', 'scripture-title');
   panel.innerHTML = `
     <div class="scripture-header">
-      <div><p>和合本修订版 · 2010</p><h2 id="scripture-title"></h2></div>
+      <div><p>新标点和合本 · 公版简体</p><h2 id="scripture-title"></h2></div>
       <button type="button" aria-label="关闭经文">×</button>
     </div>
     <label class="scripture-ranges">经文段落 <select></select></label>
     <p class="scripture-status" role="status" hidden></p>
-    <div class="scripture-frame"></div>
+    <button type="button" class="scripture-retry" hidden>重新加载</button>
+    <ol class="scripture-local" aria-label="经文正文" tabindex="0"></ol>
     <div class="scripture-sources">
-      <a data-simple target="_blank" rel="noopener noreferrer">YouVersion 原文 ↗</a>
-      <a data-source target="_blank" rel="noopener noreferrer">阅读器原页 ↗</a>
-      <small>简体 · 信望爱 / 香港圣经公会授权</small>
+      <span>打开 2010 修订版</span>
+      <a data-source target="_blank" rel="noopener noreferrer">信望爱 ↗</a>
+      <a data-simple target="_blank" rel="noopener noreferrer">YouVersion ↗</a>
+      <small>站内经文 · <a href="https://ebible.org/bible/details.php?id=cmn-cu89s" target="_blank" rel="noopener noreferrer">eBible 公版来源</a></small>
     </div>`;
   panel.hidden = true;
   document.body.append(panel);
   heading = panel.querySelector('h2');
-  closeButton = panel.querySelector('button');
+  closeButton = panel.querySelector('.scripture-header button');
   ranges = panel.querySelector('label');
   selector = panel.querySelector('select');
-  pages = panel.querySelector('.scripture-frame');
+  verses = panel.querySelector('.scripture-local');
   source = panel.querySelector('[data-source]');
   simple = panel.querySelector('[data-simple]');
   status = panel.querySelector('.scripture-status');
+  retry = panel.querySelector('.scripture-retry');
   selector.addEventListener('change', () => load(segments[Number(selector.value)]));
+  retry.addEventListener('click', () => load(segments[Number(selector.value)]));
   closeButton.addEventListener('click', () => close(true));
 }
 
-function load(segment) {
-  clearTimeout(timeout);
+function getBook(code) {
+  if (!openBooks.has(code)) {
+    const url = new URL(`./scripture-cuv/${code}.json`, import.meta.url);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6500);
+    const task = fetch(url, {signal: controller.signal}).then(response => {
+      if (!response.ok) throw new Error('经文数据不可用');
+      return response.json();
+    }).catch(error => {
+      openBooks.delete(code);
+      throw error;
+    }).finally(() => clearTimeout(timeout));
+    openBooks.set(code, task);
+  }
+  return openBooks.get(code);
+}
+
+async function load(segment) {
+  const token = {};
+  reading = token;
   source.href = segment.licensed;
   simple.href = segment.simplified;
-  status.textContent = '正在打开原文…';
+  status.textContent = '正在打开站内经文…';
   status.hidden = false;
-  const view = document.createElement('iframe');
-  frame = view;
-  view.title = `${heading.textContent} · ${segment.label} · 和合本修订版 2010`;
-  view.referrerPolicy = 'no-referrer';
-  view.sandbox = 'allow-same-origin';
-  if (segment.compact) view.className = 'scripture-single';
-  view.addEventListener('load', () => {
-    if (view !== frame) return;
-    clearTimeout(timeout);
+  retry.hidden = true;
+  verses.hidden = true;
+  verses.replaceChildren();
+  requestPosition();
+  try {
+    const book = await getBook(segment.code);
+    if (token !== reading) return;
+    const chapter = book[segment.chapter];
+    if (!chapter) throw new Error('章节未收录');
+    const fragment = document.createDocumentFragment();
+    const rows = Object.entries(chapter).sort(([a], [b]) => parseInt(a, 10) - parseInt(b, 10));
+    for (const [number, text] of rows) {
+      const [start, end = start] = number.split('-').map(Number);
+      if (end < segment.first || (segment.last && start > segment.last)) continue;
+      const verse = document.createElement('li');
+      const marker = document.createElement('span');
+      marker.textContent = number;
+      verse.append(marker, document.createTextNode(text));
+      fragment.append(verse);
+    }
+    if (!fragment.firstChild) {
+      status.textContent = '此节号在站内公版的本章中未列出。可用下方入口查看修订版。';
+      requestPosition();
+      return;
+    }
+    verses.append(fragment);
+    verses.hidden = false;
+    verses.scrollTop = 0;
     status.hidden = true;
-    requestPosition();
-  }, {once:true});
-  view.src = segment.licensed;
-  pages.replaceChildren(view);
-  timeout = setTimeout(() => {
-    status.textContent = '阅读器响应较慢，可从下方入口打开原文。';
-    requestPosition();
-  }, 6500);
+  } catch {
+    if (token !== reading) return;
+    status.textContent = '站内经文暂未加载。可重试，或打开下方的修订版。';
+    retry.hidden = false;
+  }
   requestPosition();
 }
 
@@ -168,10 +207,9 @@ function close(restoreFocus = false) {
   if (!active) return;
   const previousAnchor = active;
   active = null;
-  clearTimeout(timeout);
+  reading = null;
   panel.hidden = true;
-  frame = null;
-  pages.replaceChildren();
+  verses.replaceChildren();
   previousAnchor.setAttribute('aria-expanded', 'false');
   if (restoreFocus && previousAnchor.isConnected) previousAnchor.focus({preventScroll:true});
 }

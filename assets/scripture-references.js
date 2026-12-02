@@ -184,8 +184,7 @@ export function readingSegments(hit) {
       const query = new URLSearchParams({VERSION1:'rcuv', strongflag:'0', chineses:hit.book.fhl, chap:String(chapter)});
       if (section) query.set('sec', section);
       segments.push({
-        label,
-        compact: Boolean(first && first === last),
+        label, code: hit.book.code, chapter, first, last,
         licensed: 'https://bible.fhl.net/gbdoc/new/read.php?' + query + '#' + chapter + ':' + (first || 1),
         simplified: `https://www.bible.com/zh-CN/bible/140/${hit.book.code}.${chapter}${section ? '.' + section : ''}`,
       });

@@ -42,12 +42,28 @@ a.scripture-cite:is(:hover, :focus-visible, [aria-expanded="true"]) {
   font: inherit; border: 1px solid #809e91; border-radius: 7px; background: #fff; color: #183c34;
 }
 .scripture-status { margin: 6px 14px 0; font-size: .79rem; color: #3d6058; }
-.scripture-frame { margin: 7px 12px 0; border: 1px solid #d5e1d7; border-radius: 9px; overflow: hidden; }
-.scripture-frame iframe { display: block; width: 100%; height: clamp(96px, 30dvh, 230px); border: 0; background: white; }
-.scripture-frame iframe.scripture-single { height: clamp(86px, 17dvh, 115px); }
+.scripture-local {
+  max-height: min(37dvh, 245px); overflow: auto; overscroll-behavior: contain;
+  margin: 9px 12px 0; padding: 5px 9px; list-style: none;
+  border: 1px solid #d5e1d7; border-radius: 9px; background: #fff;
+}
+.scripture-local li { display: grid; grid-template-columns: minmax(2.2rem,auto) 1fr; gap: 4px; padding: 5px 2px; overflow-wrap: anywhere; }
+.scripture-local li + li { border-top: 1px solid #e7eee8; }
+.scripture-local li span { color: #316354; font: 700 .75rem/1.9 system-ui; font-variant-numeric: tabular-nums; }
+.scripture-retry { margin: 6px 14px 0; border: 1px solid #809e91; border-radius: 7px; padding: 4px 8px; font: inherit; color: #173c34; background: #fff; cursor: pointer; }
+.scripture-sources > span { font-weight: 700; }
 .scripture-sources { padding: 9px 14px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 15px; }
 .scripture-sources a { color: #145e51; text-underline-offset: .15em; }
 .scripture-sources small { flex-basis: 100%; color: #48635b; }
 @keyframes scripture-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .scripture-reader { animation: none; } }
 html[data-motion="off"] .scripture-reader { animation: none; }
+
+html[data-theme="dark"] .scripture-reader {background:#1b292c;color:#edf1e9;border-color:#46645d}
+html[data-theme="dark"] .scripture-header {background:linear-gradient(112deg,#24443a,#433a29)}
+html[data-theme="dark"] .scripture-header :is(h2,p),html[data-theme="dark"] .scripture-sources a {color:#c9e6d5}
+html[data-theme="dark"] .scripture-status,html[data-theme="dark"] .scripture-sources small {color:#b6c4bf}
+html[data-theme="dark"] .scripture-ranges {color:#d6e6db}
+html[data-theme="dark"] .scripture-local {background:#132224;border-color:#46645d}
+html[data-theme="dark"] .scripture-local li + li {border-color:#314847}
+html[data-theme="dark"] .scripture-local li span {color:#a4d3b5}

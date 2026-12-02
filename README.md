@@ -1,6 +1,6 @@
 # 整本圣经 · 救赎历史与逐卷深读
 
-**整本圣经-20261202-v2.7.0-GTstudy**
+**整本圣经-20261203-v2.8.0-GTstudy**
 
 首页可进入救赎主线、跨卷研读或直接检索 66 卷。全景用六个历史转折交代救赎历史，研读路线用问题串连经文、处境、圣约意义与自测。
 
@@ -9,11 +9,18 @@
 | 平台 | 公开地址 |
 | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/bible-reformed-atlas-GTstudy/ |
-| Vercel | https://bible-reformed-atlas-20261202-v2-7-gtstudy.vercel.app/ |
-| Surge | https://bible-reformed-atlas-20261202-v2-7-gtstudy.surge.sh/ |
+| Vercel | https://bible-reformed-atlas-20261203-v2-8-gtstudy.vercel.app/ |
+| Surge | https://bible-reformed-atlas-20261203-v2-8-gtstudy.surge.sh/ |
 | GitHub 源码 | https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy |
 
 仓库已按要求改名为仅含主题与GTstudy的 `bible-reformed-atlas-GTstudy`，ID仍为1376927002，没有新建重复仓库。旧GitHub仓库链接由GitHub重定向；Pages应使用上表新路径，不能把仓库重定向等同于Pages路径重定向。旧Vercel域名和两个旧Surge域名继续保留。
+
+## v2.8 更新 · 2026-12-03
+
+- 地理页先显示站内 Natural Earth 区域底图。六个场景可选点、缩放、平移或恢复整段路线。联网图由 Esri（街道或卫星）、CARTO 和 OpenStreetMap 轮换，连接失败时可继续操作站内地图。
+- 经文弹窗从本站按卷读取 66 卷简体公版《新标点和合本》，支持单节、区间及跨章。2010《和合本修订版》通过信望爱及 YouVersion 授权入口打开。 [公版数据来源](https://ebible.org/bible/details.php?id=cmn-cu89s) · [信望爱版权说明](https://www.fhl.net/gb/fhl/fhl8.html)
+- 新增大卫之约研读，以赐王朝、凭约哀告、牧人应许和复活掌权追踪经文论证。五条研读路线均配可点读的证据图，串起时代、地点、经文与复述题。
+- [两参考站复研记录](docs/reference-review-20261203.md) · [v2.7.0 发布前恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy/releases/tag/v2.7.0-20261202)。
 
 ## v2.7 更新 · 2026-12-02
 
