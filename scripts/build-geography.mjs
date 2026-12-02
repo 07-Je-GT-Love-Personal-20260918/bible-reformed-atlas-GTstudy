@@ -92,6 +92,7 @@ const body = `
     <label>联网底图<select id="geo-provider"><option value="auto">自动选择</option><option value="street">Esri 街道地形</option><option value="esri">Esri 卫星影像</option><option value="carto">CARTO 浅色地图</option><option value="osm">OpenStreetMap 街道</option></select></label>
   </div>
   <div class="geo-map-summary"><p id="geo-location">哈兰 · 36.86°N, 39.03°E</p><a id="geo-local" href="#promise">读该场景的历史与经文</a></div>
+  <div class="geo-actions geo-connection" aria-label="切换底图"><button type="button" id="geo-load">联网加载底图</button><button type="button" id="geo-close" hidden>切回站内底图</button></div>
   <div class="geo-online" id="geo-online">
     <div class="geo-tiles" id="geo-tiles" tabindex="0" role="region" aria-label="地图，可用方向键平移">
       <svg id="geo-basemap" viewBox="36600 23800 4000 2600" aria-hidden="true">
@@ -108,7 +109,6 @@ const body = `
     <div class="geo-actions" aria-label="地图工具">
       <button type="button" id="geo-minus" aria-label="缩小地图">−</button><output id="geo-zoom" aria-label="缩放级别">6</output><button type="button" id="geo-plus" aria-label="放大地图">＋</button>
       <button type="button" id="geo-fit">显示整段路线</button>
-      <button type="button" id="geo-load">联网加载底图</button><button type="button" id="geo-close" hidden>切回站内底图</button>
     </div>
     <p id="geo-status" role="status">正在显示站内区域地图。</p>
     <p id="geo-credit" class="geo-credit"><a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/">底图数据 · Natural Earth</a> · 编号表示经文地点，路线与古代边界以专题说明为准。</p>

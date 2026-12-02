@@ -29,7 +29,9 @@
 .geo-actions button:disabled {opacity:.5;cursor:default}
 .geo-map-summary,.geo-actions,.geo-external {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
 .geo-actions button:first-child:not(:disabled) {color:var(--ink);background:color-mix(in srgb,var(--green) 14%,var(--card))}
-.geo-online {margin:12px 0}
+.geo-connection {margin-block:6px 8px}
+.geo-connection #geo-load {color:var(--green);border-color:color-mix(in srgb,var(--green) 55%,var(--line));background:color-mix(in srgb,var(--green) 9%,var(--card))}
+.geo-online {margin:8px 0 12px}
 .geo-actions [hidden] {display:none}
 .geo-tiles {
   position:relative;isolation:isolate;overflow:hidden;height:clamp(260px,48vw,480px);

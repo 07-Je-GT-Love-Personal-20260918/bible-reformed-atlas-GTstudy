@@ -10,7 +10,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('directory', type=Path, help='Directory with land.geojson, lakes.geojson and rivers.geojson')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent.parent
-region = box(7, 17, 55, 49)
+extent = [-23, 0, 75, 62]
+region = box(*extent)
 world = 65536
 
 
@@ -52,7 +53,7 @@ target = root / 'data' / 'geo-basemap.json'
 target.write_text(json.dumps({
     'source': 'https://www.naturalearthdata.com/downloads/50m-physical-vectors/',
     'license': 'Public Domain',
-    'extent': [7, 17, 55, 49],
+    'extent': extent,
     'world': world,
     'hashes': sources,
     'paths': layers,

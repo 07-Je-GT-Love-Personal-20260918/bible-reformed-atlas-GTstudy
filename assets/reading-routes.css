@@ -28,6 +28,7 @@
   text-decoration: none;
   transition: background-color 160ms ease, border-color 160ms ease;
 }
+.routes-page .route-choice:last-child {grid-column:1/-1}
 .routes-page .route-choice:hover, .routes-page .route-choice:focus-visible {
   border-color: var(--route-tone);
   background-color: color-mix(in srgb, var(--route-tone) 7%, var(--card));
