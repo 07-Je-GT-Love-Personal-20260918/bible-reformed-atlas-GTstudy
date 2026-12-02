@@ -1,19 +1,26 @@
 # 整本圣经 · 救赎历史与逐卷深读
 
-**整本圣经-20261201-v2.6.0-GTstudy**
+**整本圣经-20261202-v2.7.0-GTstudy**
 
-首页可读救赎主线，也可直接检索 66 卷。全景依六个历史转折组织地点、事件、经文与圣约意义。
+首页可进入救赎主线、跨卷研读或直接检索 66 卷。全景用六个历史转折交代救赎历史，研读路线用问题串连经文、处境、圣约意义与自测。
 
 ## 三个公开部署与原仓库
 
 | 平台 | 公开地址 |
 | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/bible-reformed-atlas-GTstudy/ |
-| Vercel | https://bible-reformed-atlas-20261201-v2-6-gtstudy.vercel.app/ |
-| Surge | https://bible-reformed-atlas-20261201-v2-6-gtstudy.surge.sh/ |
+| Vercel | https://bible-reformed-atlas-20261202-v2-7-gtstudy.vercel.app/ |
+| Surge | https://bible-reformed-atlas-20261202-v2-7-gtstudy.surge.sh/ |
 | GitHub 源码 | https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy |
 
 仓库已按要求改名为仅含主题与GTstudy的 `bible-reformed-atlas-GTstudy`，ID仍为1376927002，没有新建重复仓库。旧GitHub仓库链接由GitHub重定向；Pages应使用上表新路径，不能把仓库重定向等同于Pages路径重定向。旧Vercel域名和两个旧Surge域名继续保留。
+
+## v2.7 更新 · 2026-12-02
+
+- 新增四条跨卷研读路线。每条从经文提出问题，经三个节点追踪历史与论证，最后用复述题检查理解。复习记录保存在当前浏览器。
+- 首页、全景、专题目录与相关书卷互相连通。书卷查阅、地图、经文弹窗、三个信经的干净版与分段背诵保留在相应页面。
+- [两站研读与设计取舍记录](docs/reference-review-20261202.md) 列明参考范围、结构和交互观察。
+- [v2.6.0 发布前恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy/releases/tag/v2.6.0-20261202-before-v2.7)。
 
 ## v2.6 更新 · 2026-12-01
 

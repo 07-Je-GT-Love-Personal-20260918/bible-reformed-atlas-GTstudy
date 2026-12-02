@@ -82,7 +82,7 @@ const bookIndex = canonical.groups.map(group=> {
 const geography = section('geography','历史发生在哪里？',`<p>迁徙、帝国和港口提供事件的处境。古代路线会有争议，本站地图注明示意范围，并可和现代底图对照。</p><a class="text-action" href="geography.html">进入地理、历史与文化 ${icon('arrow')}</a>`);
 const extended = section('comparative-study','继续深读',`<div class="journey-next">
   <a href="panorama.html">${icon('book')}<strong>新旧约全景</strong><span>读刘道顺牧师分卷导读与完整材料。</span></a>
-  <a href="study-paths.html">${icon('grid')}<strong>按问题选专题</strong><span>四福音、使徒行传、列王、先知与其他专题。</span></a>
+  <a href="reading-routes.html">${icon('story')}<strong>按问题跨卷研读</strong><span>由圣约、应许、称义或基督的身份深入三处经文。</span></a>
   <a href="doctrine.html">${icon('scales')}<strong>律法与救恩</strong><span>比较称义与成圣、恩典与感恩顺服。</span></a>
   <a href="confessions.html">${icon('mark')}<strong>用信经与信条核读</strong><span>按经文和条文检查自己的理解。</span></a>
 </div><div id="creeds"><a href="confessions.html#creeds">三份信经的历史比较</a> · <a href="creeds.html#creed-apostles">打开干净版</a></div><div id="confession-guide"><a href="confessions.html#confession-guide">三项联合信条原文入口</a></div><div id="creed-reading"><a href="creeds.html">原文与逐段背诵</a></div>`);

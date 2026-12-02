@@ -21,6 +21,7 @@ const side = `<aside class="book-side library-side"><button class="book-toc-togg
   ${['旧约','新约'].map((name,i)=>`<details class="toc-branch"><summary>${name} · ${i===0?39:27} 卷</summary>${rows.filter(g=>g.testament===name).map(g=>`<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</details>`).join('')}
   </nav></aside>`;
 const topics = [
+  ['story','reading-routes.html','跨卷研读','从一个问题出发，连读三站经文，最后试着复述。'],
   ['compass','geography.html','地理与历史','把迁徙、被掳归回和宣教放回实际地点。'],
   ['scales','doctrine.html','律法与救恩','分清基督所成就的义、信心的领受和顺服的果子。'],
   ['mark','creeds.html','信经读本','读三份原文，按段落背诵与核对。'],

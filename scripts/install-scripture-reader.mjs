@@ -13,7 +13,7 @@ for (const file of files) {
   const book = Number(file.match(/^books\/(\d+)-/)?.[1]) || byStart.get(Number(file.match(/^panorama-(\d+)\.html$/)?.[1]));
   if (book) html = html.replace(/<html\b/, `<html data-scripture-book="${book}"`);
   html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="${front}assets/scripture-popup.css"></head>`)
-    .replace(/<\/body>/i, `<script type="module" src="${front}assets/scripture-popup.js?v=2.6"></script></body>`);
+    .replace(/<\/body>/i, `<script type="module" src="${front}assets/scripture-popup.js?v=2.7"></script></body>`);
   await writeFile(file, html);
 }
 console.log(`Scripture reader installed on ${files.length} pages.`);

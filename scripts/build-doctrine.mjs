@@ -58,7 +58,7 @@ const body =
       ['罗马书 3 × 罗马书 13','罗3:19–28；罗13:8–10','在神面前称义 × 在生活中爱邻舍','第三章照出罪责并指向基督，第十三章说明蒙恩者怎样实践诫命。'],
       ['耶利米书 31 × 希伯来书 8','耶31:31–34；来8:6–13','新约应许 × 中保成全','对照两处的写在心里、认识神与赦罪。新约可同时解释赦免和新生活。'],
     ])}`, '词义 · 知罪 · 成全 · 感恩') +
-  section('gifts-and-fruit','救恩、恩典、称义、成圣与果子','❧',`<ol class="doctrine-chain" aria-label="救恩脉络"><li>基督成就救赎</li><li>圣灵使人因信与基督联合</li><li>罪人称义并被更新</li><li>一生结出果子，等候得荣</li></ol>
+  section('gifts-and-fruit','救恩、恩典、称义、成圣与果子','❧',`<p><a href="reading-routes.html#faith">对读创世记、罗马书与雅各书 →</a></p><ol class="doctrine-chain" aria-label="救恩脉络"><li>基督成就救赎</li><li>圣灵使人因信与基督联合</li><li>罪人称义并被更新</li><li>一生结出果子，等候得荣</li></ol>
     ${deck(salvation.map(([id,icon,label,key,ref,body]) => card(id,icon,label,key,ref,body)))}
     ${studyTable([
       ['称义 × 成圣','罗5:1–2；罗6:8–14','判定与更新出于同一位救主','先问罪人凭什么与神和好，再问已经归属基督的人怎样活。'],
