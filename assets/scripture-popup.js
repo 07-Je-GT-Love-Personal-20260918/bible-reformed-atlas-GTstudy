@@ -1,4 +1,4 @@
-import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.8';
+import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.9';
 
 const root = document.querySelector('main') || document.body;
 const context = scriptureBooks[Number(document.documentElement.dataset.scriptureBook) - 1];
@@ -124,6 +124,7 @@ function createReader() {
       <span>打开 2010 修订版</span>
       <a data-source target="_blank" rel="noopener noreferrer">信望爱 ↗</a>
       <a data-simple target="_blank" rel="noopener noreferrer">YouVersion ↗</a>
+      <a data-lab>在读经台对读 ↗</a>
       <small>站内经文 · <a href="https://ebible.org/bible/details.php?id=cmn-cu89s" target="_blank" rel="noopener noreferrer">eBible 公版来源</a></small>
     </div>`;
   panel.hidden = true;
@@ -164,6 +165,10 @@ async function load(segment) {
   reading = token;
   source.href = segment.licensed;
   simple.href = segment.simplified;
+  const lab = new URL('../reading-lab.html', import.meta.url);
+  lab.searchParams.set('left', heading.textContent);
+  lab.hash = 'passages';
+  panel.querySelector('[data-lab]').href = lab;
   status.textContent = '正在打开站内经文…';
   status.hidden = false;
   retry.hidden = true;

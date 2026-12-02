@@ -1,0 +1,74 @@
+:root{color-scheme:light;--page:#eef2f5;--card:#fff;--ink:#142744;--muted:#475971;--line:#d3dde8;--tint:#e7f1f2;--accent:#12625e;--gold:#975918;--hero:#142e48;--on:#f6fafb}
+:root.lab-dark{color-scheme:dark;--page:#101923;--card:#1b293a;--ink:#edf5ff;--muted:#bbcadb;--line:#3d5267;--tint:#15393e;--accent:#9cdbd2;--gold:#ffc888;--hero:#0b2532;--on:#f6fafb}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--accent)}
+button,input{font:inherit}
+button{cursor:pointer;color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:fixed;top:0;transform:translateY(-200%);z-index:3;background:var(--card);padding:8px}
+.skip:focus{transform:none}
+.lab-header{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:2;padding:9px clamp(10px,3vw,42px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 91%,transparent);backdrop-filter:blur(10px)}
+.lab-header>a{font-weight:800;text-decoration:none}
+.lab-header nav{display:flex;gap:clamp(6px,2vw,20px);flex-wrap:wrap;font-size:.87rem}
+.lab-header nav a{text-decoration:none}
+.lab-header button,.lookup button{background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+main{padding:clamp(10px,2.6vw,42px)}
+.lab-hero{margin:0 0 22px;padding:clamp(20px,4vw,60px);border-radius:22px;color:var(--on);background:radial-gradient(ellipse at 90% 25%,#1b696b 0,transparent 60%),var(--hero)}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(2.05rem,6vw,4.7rem);letter-spacing:.045em;line-height:1.12}
+h2{font-size:clamp(1.2rem,2.8vw,1.95rem);line-height:1.35}
+h3{font-size:1.04rem;line-height:1.4;margin-bottom:8px}
+.lab-hero p{margin:12px 0;color:#ddebf2}
+.lab-hero a{display:inline-block;border:1px solid #badce0;color:var(--on);padding:6px 11px;border-radius:9px;text-decoration:none;font-weight:700}
+.lab-hero small{display:block;margin-top:5px;color:#ddebf2}
+.stations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 15px}
+.station{min-width:0;width:100%;display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:center;gap:1px 7px;padding:9px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;line-height:1.35;transition:background-color .16s ease}
+.station svg{fill:none;stroke:var(--accent);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.station span{font-weight:750}
+.station small{grid-column:2;color:var(--muted);font-size:.76rem;overflow-wrap:anywhere}
+.station[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+#lesson{border:1px solid var(--line);border-radius:18px;padding:clamp(11px,2vw,27px);background:var(--card)}
+.lesson-era{font-size:.82rem;font-weight:700;color:var(--gold);margin:0 0 6px}
+.key-point{margin:9px 0 15px;padding:7px 10px;border-inline-start:3px solid var(--accent);background:var(--tint);font-weight:700;border-radius:4px}
+.lab-workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(265px,1fr);gap:15px}
+.passages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.passage{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--page);padding:8px}
+#passage-title small,.lookup-help,.version-links,.place-list,.context{font-size:.83rem;color:var(--muted)}
+.lookup{display:flex;gap:4px;margin:2px 0 5px}
+.lookup input{min-width:0;flex:1;border:1px solid var(--line);padding:4px 5px;border-radius:7px;background:var(--card);color:var(--ink)}
+.lookup button{flex:none}
+.passage label{color:var(--accent);font-size:.82rem;font-weight:700}
+.verse-body{height:clamp(140px,30dvh,275px);overflow:auto;overscroll-behavior:contain;padding:3px;border-radius:6px;background:var(--card)}
+.verse-body ol{list-style:none;padding:0;margin:0}
+.verse-body li{display:grid;grid-template-columns:minmax(1.65rem,auto) 1fr;gap:2px;padding:4px 1px;border-bottom:1px solid var(--line)}
+.verse-body li span{color:var(--gold);font:700 .72rem/1.8 system-ui}
+.verse-body h4{background:var(--tint);margin:4px 0;padding:2px 6px}
+.lookup-help{margin-top:6px}
+.version-links{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:5px}
+.lab-map{position:relative;border-radius:12px;overflow:hidden;background:#c5deec;color:#1b4761}
+.lab-map svg{display:block;width:100%;aspect-ratio:1.45}
+.lab-map .land{fill:#f4ecd5;stroke:#93a8a7;stroke-width:1;vector-effect:non-scaling-stroke}
+.lab-map .water{fill:#c5deec}
+.lab-map .river{fill:none;stroke:#6492ab;vector-effect:non-scaling-stroke}
+#lab-trail{fill:none;stroke:#b14c36;stroke-width:2;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+#lab-pins circle{fill:#a14735;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke}
+#lab-pins text{fill:white;text-anchor:middle;font-weight:750;font-family:system-ui,sans-serif}
+.north{position:absolute;top:8px;right:8px;font-size:.78rem;font-weight:750}
+.place-list,.context{margin:4px 0}
+.analysis{background:var(--tint);border-radius:8px;padding:8px 10px;margin:12px 0}
+details summary{font-weight:700;cursor:pointer}
+details p{margin-top:6px}
+.lab-discern{margin-top:14px;padding:clamp(10px,2vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.lab-matrix{overflow:auto;margin-top:8px}
+.lab-matrix table{width:100%;border-collapse:collapse;font-size:.91rem}
+.lab-matrix :is(td,th){padding:7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.lab-matrix thead{background:var(--tint)}
+.lab-matrix td:nth-child(2){min-width:5.5em}
+@media(max-width:520px){.lab-matrix :is(td,th){padding:4px}.lab-matrix table{font-size:.82rem}}
+footer{margin:14px 0;color:var(--muted);font-size:.83rem}
+@media(max-width:850px){.lab-workspace{grid-template-columns:minmax(0,1fr)}.lab-map svg{max-height:320px}.stations{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:490px){.stations{grid-template-columns:repeat(2,minmax(0,1fr))}.station:last-child{grid-column:1/-1}.passages{gap:4px}.passage{padding:5px}.lookup input,.lookup button{font-size:.84rem}.lookup button{padding:4px}.lab-header nav{gap:5px}.verse-body{height:190px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

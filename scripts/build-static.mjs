@@ -19,4 +19,5 @@ await rm(destination,{recursive:true,force:true});
 await mkdir('dist',{recursive:true});
 for(const file of (await readdir('.')).filter(file=>file.endsWith('.html')&&!['bundle.html','preview.html'].includes(file))) await copyFile(file,`dist/${file}`);
 for(const dir of ['assets','books']) await cp(dir,`dist/${dir}`,{recursive:true});
+await import('./build-reading-lab.mjs');
 console.log('Static site built: homepage, study desk, 66 books and assets.');

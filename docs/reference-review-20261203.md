@@ -16,3 +16,8 @@
 - [GROKstudy 公开版](https://07-je-grok-love-personal-20260928.github.io/whole-bible-study-continental-GROKstudy/index.html) · [发布树 8b9e5c4](https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy/tree/8b9e5c47b346ad620139543fe39093f242e48f4a)
 
 三份信经继续用已核对的 CCI 正文，三项联合信条依条次链接 CCI。新大卫之约路线的神学归纳以经文与海德堡要理问答第 31、50–52 问互核。 [CCI 敬拜手册](https://ccifellowship.org/books/book-of-praise)
+## v2.9 复核与结构改版
+
+公开首页及源仓库仍与上述两版一致。CCstudy 的紧凑专题按钮适合快速跳读，GROKstudy 的颜色编码和按卷读取适合保持段落上下文。GTstudy 将首页导航重排为全景、查卷、地图、对读与信经，六个故事图标直接通往相应历史节点。移除专题页侧栏中重复且隐藏的链接树及通用页脚语句。
+
+从打开页面到首次点读之间断网，v2.8 的经文数据无法首次下载。v2.9 的圣约读经台把 66 卷公版经文、地图和交互封装在同一 HTML，支持保存后从文件打开。读经台按五个转折呈现经文对读、背景与复述；辨析表区分神的超越、圣约中的同在、献祭的成全与教会的合一。

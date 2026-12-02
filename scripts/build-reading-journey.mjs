@@ -82,7 +82,7 @@ const bookIndex = canonical.groups.map(group=> {
 const geography = section('geography','历史发生在哪里？',`<p>迁徙、帝国和港口提供事件的处境。古代路线会有争议，本站地图注明示意范围，并可和现代底图对照。</p><a class="text-action" href="geography.html">进入地理、历史与文化 ${icon('arrow')}</a>`);
 const extended = section('comparative-study','继续深读',`<div class="journey-next">
   <a href="panorama.html">${icon('book')}<strong>新旧约全景</strong><span>读刘道顺牧师分卷导读与完整材料。</span></a>
-  <a href="reading-routes.html">${icon('story')}<strong>按问题跨卷研读</strong><span>从圣约、应许、称义、基督的身份与王权进入经文。</span></a>
+  <a href="reading-lab.html">${icon('layers')}<strong>并排读两段经文</strong><span>循会幕、圣殿与基督读神同住的五个转折。</span></a>
   <a href="doctrine.html">${icon('scales')}<strong>律法与救恩</strong><span>比较称义与成圣、恩典与感恩顺服。</span></a>
   <a href="confessions.html">${icon('mark')}<strong>用信经与信条核读</strong><span>按经文和条文检查自己的理解。</span></a>
 </div><div id="creeds"><a href="confessions.html#creeds">三份信经的历史比较</a> · <a href="creeds.html#creed-apostles">打开干净版</a></div><div id="confession-guide"><a href="confessions.html#confession-guide">三项联合信条原文入口</a></div><div id="creed-reading"><a href="creeds.html">原文与逐段背诵</a></div>`);
@@ -100,6 +100,7 @@ const overview =
   section('covenants','应许、律法与新约如何相连？',`<p>亚伯拉罕之约聚焦应许，西奈之约塑造被救出的群体，大卫之约聚焦君王。先知在背约与被掳的处境里宣告赦罪和更新。基督以中保身份成全这些应许。</p>
     <div class="journey-evidence">${evidence('创15:1–6；加3:15–18','比较应许与后来颁下的律法。留意保罗为什么把承受产业系于应许。')}${evidence('耶31:31–34；来8:6–13','对读写在心里、认识神与赦罪。说出基督的中保职分怎样回答三项应许。')}</div>
     <p><a class="text-action" href="reading-routes.html#king">对读大卫之约与基督掌权 ${icon('arrow')}</a></p>
+    <p><a class="text-action" href="reading-lab.html?case=mediator#passages">对读约翰福音与希伯来书 ${icon('arrow')}</a></p>
     ${fold('查阅圣约全表',withoutHeading(readPart('covenants','section')),'data-outline-ignore')}`) +
   section('timeline','把王国的转折放进年代',`<p>先记顺序。北国亡于亚述，犹大陷于巴比伦，归回发生在波斯统治下。</p><div class="journey-chronology" id="history-story">
     <div><span>约前 722／721</span><strong>撒马利亚陷落</strong><p>北国覆亡。读王下17:7–23怎样解释背约。</p></div>
