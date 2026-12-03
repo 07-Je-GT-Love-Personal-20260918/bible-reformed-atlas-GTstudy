@@ -75,6 +75,11 @@ assert home.count('class="book-card library-book"')==66
 assert home.count('id="homeDirectory"')==1 and 'class="atlas-brand"' not in home
 assert home.index('id="torah"') < home.index('id="revelation"') < home.index('id="study-topics"')
 assert home.count('class="library-preview"')==66
+assert len({symbol for symbol,_ in json.loads((root/'data/book-mnemonics.json').read_text(encoding='utf-8'))})==66
+assert 'data-directory-current' in home
+site_index=json.loads((public/'assets'/'site-directory.json').read_text(encoding='utf-8'))
+assert {entry['file'] for entry in site_index}=={item.relative_to(public).as_posix() for item in paths}
+assert all(anchor in cache[(public/entry['file']).resolve()].ids for entry in site_index for anchor,_ in entry['anchors'])
 assert all(home.count(f'class="library-{content}"')==66 for content in ['purpose','structure','evidence'])
 assert len([r for r in (root/'data/acts-atlas-v2.tsv').read_text(encoding='utf-8').splitlines()])==46
 harmony=json.loads((root/'data/gospel-harmony-v2.json').read_text(encoding='utf-8'))

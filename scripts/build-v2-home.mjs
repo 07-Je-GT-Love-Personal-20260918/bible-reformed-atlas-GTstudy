@@ -1,11 +1,14 @@
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import {esc} from './study-shell.mjs';
 import {icon} from './icons.mjs';
+import {siteDirectory} from './site-directory.mjs';
 
 const {books,groups} = JSON.parse(await readFile('assets/books.json','utf8'));
 const depth = (await readFile('data/book-depth-v15.tsv','utf8')).trim().split(/\r?\n/).map(row=>row.split('|'));
 const contexts = JSON.parse(await readFile('data/book-context.json','utf8'));
+const mnemonics = JSON.parse(await readFile('data/book-mnemonics.json','utf8'));
 const files = await readdir('books');
+if (mnemonics.length !== books.length) throw new Error('Missing book mnemonics');
 const number = i => String(i+1).padStart(2,'0');
 const url = i => 'books/' + files.find(file=>file.startsWith(number(i)+'-'));
 const rows = groups.map(group=>({ ...group, books:books.flatMap((book,i)=>book.group===group.id?[{...book,i}]:[]) }));
@@ -17,6 +20,7 @@ const bookIcons = {torah:'scroll',history:'house',wisdom:'music',major:'flame',m
 const card = (b,g) => {
   const id = number(b.i);
   const context = contexts[b.i];
+  const [symbol,memory] = mnemonics[b.i];
   const [,part1,explain1,part2,explain2,part3,explain3,question] = depth[b.i];
   const stages = [[part1,explain1],[part2,explain2],[part3,explain3]];
   const stageCards = stages.map(([heading]) => {
@@ -26,23 +30,24 @@ const card = (b,g) => {
   const href = url(b.i);
   return `<article class="book-card library-book" id="book-${id}" data-group="${g.id}" data-testament="${g.testament}"
     data-search="${esc([b.name,b.english,b.core,b.why,context.era,question,...b.tags].join(' ').toLowerCase())}" style="--book-color:${g.color}">
-    <div class="library-identity">
-      <div class="library-name-row">
-        <h3><a href="${href}" data-reading-book="${b.i+1}">${esc(b.name)}</a></h3>
-        <div class="library-book-side"><small data-scripture-ignore>${b.chapters} 章</small><button type="button" class="save-book" data-save-book="${b.i+1}" aria-label="收藏${esc(b.name)}" aria-pressed="false">${icon('mark')}</button></div>
-      </div>
+    <header class="library-name-row">
+      <h3><a href="${href}" data-reading-book="${b.i+1}">${esc(b.name)}</a> <span class="book-mnemonic" role="img" aria-label="${esc(memory)}" title="${esc(memory)}">${symbol}</span></h3>
       <p class="library-era">${icon('compass')} ${esc(context.era)}</p>
-      <p class="library-core">${esc(b.core)}</p>
-      <button type="button" class="library-preview" data-preview="${id}" aria-haspopup="dialog" aria-label="${esc(b.name)}卷内概览" hidden>${icon('layers')} 卷内概览</button>
-    </div>
+      <div class="library-book-side"><small data-scripture-ignore>${b.chapters} 章</small><button type="button" class="save-book" data-save-book="${b.i+1}" aria-label="收藏${esc(b.name)}" aria-pressed="false">${icon('mark')}</button><button type="button" class="library-preview" data-preview="${id}" aria-haspopup="dialog" aria-label="${esc(b.name)}卷内概览" hidden>${icon('layers')} 概览</button></div>
+    </header>
     <div class="library-overview">
-      <div class="library-purpose"><h4>${icon('notes')} 为何写</h4><p>${esc(b.why)}</p></div>
-      <div class="library-structure"><h4>${icon('story')} 三段结构</h4><ol>${stageCards}</ol></div>
-      <div class="library-evidence"><h4>${icon('book')} 关键经文</h4><p class="reference">${esc(context.refs)}</p></div>
+      <div class="library-synthesis">
+        <p class="library-core">${esc(b.core)}</p>
+        <div class="library-purpose" id="book-${id}-purpose"><h4>${icon('notes')} 为何写</h4><p>${esc(b.why)}</p></div>
+      </div>
+      <div class="library-reading-row">
+        <div class="library-structure" id="book-${id}-structure"><h4>${icon('story')} 三段结构</h4><ol>${stageCards}</ol></div>
+        <div class="library-evidence" id="book-${id}-verses"><h4>${icon('book')} 关键经文</h4><p class="reference">${esc(context.refs)}</p></div>
+      </div>
     </div>
     <template id="summary-${id}">
       <p class="preview-era">${icon('compass')} ${esc(context.era)} · ${b.chapters} 章</p>
-      <h2>${esc(b.name)}</h2>
+      <h2>${esc(b.name)} <span class="book-mnemonic" role="img" aria-label="${esc(memory)}" title="${esc(memory)}">${symbol}</span></h2>
       <p class="preview-thesis">${esc(context.argument)}</p>
       <div class="preview-grid">
         <section><h3>${icon('compass')} 历史与处境</h3><p>${esc(context.context)}</p></section>
@@ -55,17 +60,14 @@ const card = (b,g) => {
 };
 const tools = `<div class="book-search-row"><label for="bookSearch">${icon('search')} <input type="search" id="bookSearch" placeholder="输入书名或主题" aria-label="查找书卷" autocomplete="off"></label><output id="libraryCount" role="status">66 / 66 卷</output></div>
     <div class="library-filter" aria-label="书卷筛选"><button type="button" data-library-filter="all" aria-pressed="true">全部</button><button type="button" data-library-filter="旧约" aria-pressed="false">旧约</button><button type="button" data-library-filter="新约" aria-pressed="false">新约</button><button type="button" data-library-filter="saved" aria-pressed="false">收藏</button><button type="button" id="libraryReset" hidden>清除筛选</button><button type="button" id="libraryCompact" aria-pressed="false">只看书名</button></div>`;
-const directory = `<header class="home-directory"><details id="homeDirectory">
-  <summary aria-label="书卷目录" aria-controls="homeDirectoryPanel" title="书卷目录">${icon('list')}</summary>
-  <div class="home-directory-panel" id="homeDirectoryPanel"><div class="home-directory-tools">${tools}
+const localDirectory = `<details class="directory-shelf"><summary>66 卷书架</summary><div class="home-directory-tools">${tools}
     <a id="continueReading" hidden>继续上次阅读</a></div>
-    <nav id="homeBookToc" aria-label="书卷与专题目录">${['旧约','新约'].map(name=>`<details><summary>${name}</summary>
+    <nav id="homeBookToc" aria-label="书卷分卷目录">${['旧约','新约'].map(name=>`<details><summary>${name}</summary>
       ${rows.filter(g=>g.testament===name).map(g=>`<details><summary>${icon(bookIcons[g.id])} ${esc(g.name)}</summary><div class="directory-books">
         <a href="#${g.id}">全组</a>${g.books.map(b=>`<a href="#book-${number(b.i)}">${esc(b.name)}</a>`).join('')}
-      </div></details>`).join('')}</details>`).join('')}<a class="directory-topics" href="#study-topics">${icon('grid')} 专题与工具</a></nav>
-    <div class="directory-actions"><button type="button" id="atlasNotes">${icon('notes')} 主题与笔记</button><button type="button" id="atlasFocus" aria-pressed="false">${icon('focus')} 专注阅读</button></div>
-  </div>
-</details></header>`;
+      </div></details>`).join('')}</details>`).join('')}</nav></details>
+    <div class="directory-actions"><button type="button" id="atlasNotes">${icon('notes')} 主题与笔记</button><button type="button" id="atlasFocus" aria-pressed="false">${icon('focus')} 专注阅读</button></div>`;
+const directory = siteDirectory('', localDirectory);
 const topics = [
   ['scales','doctrine.html','理解律法与救恩','区分因信称义、成圣与感恩顺服。','story'],
   ['layers','reading-lab.html','并排对读经文','循会幕到圣城读五个转折，可存成单文件。','lab'],

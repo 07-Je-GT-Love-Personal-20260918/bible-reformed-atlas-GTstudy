@@ -72,12 +72,6 @@
       if(first){ event.preventDefault(); first.click(); }
     }
   });
-  directory.addEventListener('toggle',()=>{
-    if(directory.open) document.querySelector('#homeDirectoryPanel').scrollTop=0;
-  });
-  document.addEventListener('pointerdown',event=>{
-    if(directory.open && !directory.contains(event.target))directory.open=false;
-  });
   directory.querySelectorAll('.directory-actions button').forEach(button=>{
     button.addEventListener('click',()=>{directory.open=false;});
   });
@@ -138,12 +132,8 @@
     if(hash&&!document.getElementById(hash))location.replace('overview.html#'+encodeURIComponent(hash));
   }catch {}
   document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&directory.open&&!preview.open){
-      directory.open=false;
-      directory.querySelector('summary').focus({preventScroll:true});
-    }
     if(!preview.open&&event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')){
-      event.preventDefault();directory.open=true;search.focus();
+      event.preventDefault();directory.open=true;directory.querySelector('.directory-shelf').open=true;search.focus();
     }
   });
 })();
