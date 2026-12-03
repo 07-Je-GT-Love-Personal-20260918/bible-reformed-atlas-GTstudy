@@ -15,7 +15,7 @@ html=html.replace('2026-10-22 · v2.0','2026-10-23 · v2.0').replace('<a href="i
 html=html.replace(/href="((?:\.\.\/)?index\.html)#([^"]+)"/g,(m,path,id)=>homeIds.has(id)?m:`href="${path.replace('index.html','overview.html')}#${id}"`);
 if(f==='overview.html'||f==='study.html'){html=html.replace('<body>','<body class="overview-v2">');}
 html=html.replace(/<body([^>]*)>/,(m,attrs)=>attrs.includes('class=')?m.replace('class="','class="atlas-v2 '):`<body class="atlas-v2"${attrs}>`);
-html=html.replace(/(<body[^>]*>)/,`$1${v2nav(prefix,f)}`).replace('</head>',`<link rel="stylesheet" href="${prefix}assets/atlas-v2.css"></head>`).replace('</body>',`${['gospel-harmony.html','nt-history.html'].includes(f)?`<script src="${prefix}assets/nt-atlas-v2.js" defer></script>`:''}<script src="${prefix}assets/atlas-v2.js" defer></script></body>`);
+html=html.replace(/(<body[^>]*>)/,`$1${f==='index.html'?'':v2nav(prefix,f)}`).replace('</head>',`<link rel="stylesheet" href="${prefix}assets/atlas-v2.css"></head>`).replace('</body>',`${['gospel-harmony.html','nt-history.html'].includes(f)?`<script src="${prefix}assets/nt-atlas-v2.js" defer></script>`:''}<script src="${prefix}assets/atlas-v2.js" defer></script></body>`);
 if(['gospel-harmony.html','nt-history.html'].includes(f))html=html.replace('<main class="book-reader"','<main class="book-reader nt-reader"');
 const mapEntries = {
   'overview.html': ['geography', 'exile', '古代近东、帝国与归回'],
@@ -31,13 +31,13 @@ if (mapEntries[f]) {
   else if (anchor) html = html.replace(new RegExp('(<input[^>]*id="'+anchor+'"[^>]*>)'), '$1'+link);
   else html = html.replace(/(<header class="reader-hero"[\s\S]*?<\/header>)/, '$1'+link);
 }
-html = html.replace(/<meta name="atlas-version" content="[^"]+">/, '<meta name="atlas-version" content="2.9.0">')
-  .replaceAll('v2.0.0 · 2026-10-23','v2.9.0 · 2026-12-03')
-  .replaceAll('2026-10-23 · v2.0','2026-12-03 · v2.9')
-  .replace(/GTstudy v2\.0(?!\d)/g, 'GTstudy v2.9');
-if(f==='geography.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css?v=2.9"></head>').replace('</body>','<script type="module" src="assets/geo/maps.js?v=2.9"></script></body>');
-else if(mapEntries[f]||f==='index.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css?v=2.9"></head>');
-html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/navigation.css"></head>`).replace('</body>',`<script src="${prefix}assets/navigation.js?v=2.9" defer></script></body>`);
+html = html.replace(/<meta name="atlas-version" content="[^"]+">/, '<meta name="atlas-version" content="2.10.0">')
+  .replaceAll('v2.0.0 · 2026-10-23','v2.10.0 · 2026-12-03')
+  .replaceAll('2026-10-23 · v2.0','2026-12-03 · v2.10')
+  .replace(/GTstudy v2\.0(?!\d)/g, 'GTstudy v2.10');
+if(f==='geography.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css?v=2.10"></head>').replace('</body>','<script type="module" src="assets/geo/maps.js?v=2.10"></script></body>');
+else if(mapEntries[f]||f==='index.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css?v=2.10"></head>');
+html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/navigation.css"></head>`).replace('</body>',`<script src="${prefix}assets/navigation.js?v=2.10" defer></script></body>`);
 const provenance = [];
 if(html.includes('data-source-block=')){
   provenance.push(`<p>刘道顺牧师《新旧约圣经全景》。本站按篇章连续排版，核对段落、原书页码和原始文件。<a href="${prefix}assets/panorama/original.pdf">阅读原始 PDF ↗</a></p>`);
@@ -59,9 +59,9 @@ if(mainIndex !== -1){
   const at = mainIndex + (footer>=0 ? footer : source>=0 ? source : inside.length);
   html = html.slice(0,at)+map+html.slice(at);
 }
-html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/reading-upgrade.css?v=2.9"><link rel="stylesheet" href="${prefix}assets/reading-room.css?v=2.9"></head>`)
-  .replace('</body>',`<script src="${prefix}assets/reading-map.js?v=2.9" defer></script></body>`);
-html=html.replace(/assets\/(atlas-v2|experience|book-reader|library-v2|clean-reader)\.js" defer/g, 'assets/$1.js?v=2.9" defer');
+html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/reading-upgrade.css?v=2.10"><link rel="stylesheet" href="${prefix}assets/reading-room.css?v=2.10"></head>`)
+  .replace('</body>',`<script src="${prefix}assets/reading-map.js?v=2.10" defer></script></body>`);
+html=html.replace(/assets\/(atlas-v2|experience|book-reader|library-v2|clean-reader)\.js" defer/g, 'assets/$1.js?v=2.10" defer');
 await writeFile(f,html);
 }
 console.log('v2 shell applied: unified ordered navigation, 66 enriched readers and132 evidence links.');

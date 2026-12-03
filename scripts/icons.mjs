@@ -3,6 +3,7 @@ const paths = {
   story:'M5 18h4a3 3 0 0 0 3-3v-6a3 3 0 0 1 3-3h4M6 15l-3 3 3 3m12-18 3 3-3 3',
   grid:'M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z',
   compass:'M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0Zm-5-4-2.5 5.5L8 16l2.5-5.5L16 8Z',
+  list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
   layers:'M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5',
   scroll:'M7 4h12v12a4 4 0 0 1-4 4H5a2 2 0 0 1-2-2v-2h11m-7 0V7a3 3 0 0 0-6 0v1h5m4 0h6m-6 4h6',
   house:'M3 9l9-5 9 5m-2 1v10H5V10m5 10v-6h4v6',

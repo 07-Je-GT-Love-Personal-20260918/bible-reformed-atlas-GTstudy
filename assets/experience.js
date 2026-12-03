@@ -14,7 +14,7 @@ function open(value, restoreFocus = true) {
   panel.hidden = !value;
   opener.setAttribute('aria-expanded', String(value));
   if (value) drawNotes();
-  if (!value && restoreFocus) opener.focus();
+  if (!value && restoreFocus) (document.querySelector('#homeDirectory > summary') || opener).focus();
 }opener.addEventListener('click',()=>open(panel.hidden));$('.panel-close').addEventListener('click',()=>open(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false);});
 const key='atlas-notes-v1:'+location.pathname.replace(/overview\.html$/,'').replace(/(?:index|study)\.html$/,'').replace(/\/$/,'');let notes=[];try{notes=JSON.parse(read(key,'[]'));if(!Array.isArray(notes))notes=[]}catch{}
 const blocks=[...document.querySelectorAll('main p,main li')].filter(e=>!e.closest('.creed-paragraphs,.creed-source,nav,button,script,.reader-hero,.book-toc,.live-event')&&!e.querySelector('p,li,button,input,select'));

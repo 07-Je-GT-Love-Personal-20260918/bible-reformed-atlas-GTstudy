@@ -1,4 +1,4 @@
-import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.9';
+import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.10';
 
 const root = document.querySelector('main') || document.body;
 const context = scriptureBooks[Number(document.documentElement.dataset.scriptureBook) - 1];
@@ -271,6 +271,8 @@ document.addEventListener('click', event => {
   close();
   if (toggling) return;
   active = link;
+  const container = link.closest('dialog[open]') || document.body;
+  if (panel.parentElement !== container) container.append(panel);
   segments = references.get(link);
   link.setAttribute('aria-expanded', 'true');
   heading.textContent = link.textContent.trim();
@@ -282,7 +284,10 @@ document.addEventListener('click', event => {
   if (event.detail === 0) closeButton.focus({preventScroll:true});
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') close(true);
+  if (event.key === 'Escape' && active) {
+    event.preventDefault();
+    close(true);
+  }
 });
 window.addEventListener('resize', requestPosition, {passive:true});
 window.addEventListener('scroll', requestPosition, {passive:true, capture:true});
