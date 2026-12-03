@@ -33,13 +33,13 @@ if (mapEntries[f]) {
   else if (anchor) html = html.replace(new RegExp('(<input[^>]*id="'+anchor+'"[^>]*>)'), '$1'+link);
   else html = html.replace(/(<header class="reader-hero"[\s\S]*?<\/header>)/, '$1'+link);
 }
-html = html.replace(/<meta name="atlas-version" content="[^"]+">/, '<meta name="atlas-version" content="2.12.0">')
-  .replaceAll('v2.0.0 · 2026-10-23','v2.12.0 · 2026-12-03')
+html = html.replace(/<meta name="atlas-version" content="[^"]+">/, '<meta name="atlas-version" content="2.12.1">')
+  .replaceAll('v2.0.0 · 2026-10-23','v2.12.1 · 2026-12-03')
   .replaceAll('2026-10-23 · v2.0','2026-12-03 · v2.12')
   .replace(/GTstudy v2\.0(?!\d)/g, 'GTstudy v2.12');
-if(f==='geography.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css?v=2.12"></head>').replace('</body>','<script type="module" src="assets/geo/maps.js?v=2.12"></script></body>');
-else if(mapEntries[f]||f==='index.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css?v=2.12"></head>');
-html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/navigation.css"></head>`).replace('</body>',`<script src="${prefix}assets/navigation.js?v=2.12" defer></script></body>`);
+if(f==='geography.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css?v=2.12.1"></head>').replace('</body>','<script type="module" src="assets/geo/maps.js?v=2.12.1"></script></body>');
+else if(mapEntries[f]||f==='index.html') html=html.replace('</head>','<link rel="stylesheet" href="assets/geo/atlas.css?v=2.12.1"></head>');
+html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/navigation.css"></head>`).replace('</body>',`<script src="${prefix}assets/navigation.js?v=2.12.1" defer></script></body>`);
 const provenance = [];
 if(html.includes('data-source-block=')){
   provenance.push(`<p>刘道顺牧师《新旧约圣经全景》。本站按篇章连续排版，核对段落、原书页码和原始文件。<a href="${prefix}assets/panorama/original.pdf">阅读原始 PDF ↗</a></p>`);
@@ -61,9 +61,9 @@ if(mainIndex !== -1){
   const at = mainIndex + (footer>=0 ? footer : source>=0 ? source : inside.length);
   html = html.slice(0,at)+map+html.slice(at);
 }
-html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/reading-upgrade.css?v=2.12"><link rel="stylesheet" href="${prefix}assets/reading-room.css?v=2.12"></head>`)
-  .replace('</body>',`<script src="${prefix}assets/reading-map.js?v=2.12" defer></script><script src="${prefix}assets/site-directory.js?v=2.12" defer></script></body>`);
-html=html.replace(/assets\/(atlas-v2|experience|book-reader|library-v2|clean-reader)\.js" defer/g, 'assets/$1.js?v=2.12" defer');
+html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}assets/reading-upgrade.css?v=2.12.1"><link rel="stylesheet" href="${prefix}assets/reading-room.css?v=2.12.1"></head>`)
+  .replace('</body>',`<script src="${prefix}assets/reading-map.js?v=2.12.1" defer></script><script src="${prefix}assets/site-directory.js?v=2.12.1" defer></script></body>`);
+html=html.replace(/assets\/(atlas-v2|experience|book-reader|library-v2|clean-reader)\.js" defer/g, 'assets/$1.js?v=2.12.1" defer');
 await writeFile(f,html);
 }
 console.log('v2 shell applied: unified ordered navigation, 66 enriched readers and132 evidence links.');

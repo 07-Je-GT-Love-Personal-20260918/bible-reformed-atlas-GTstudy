@@ -21,6 +21,7 @@ a.scripture-cite:is(:hover, :focus-visible, [aria-expanded="true"]) {
 }
 .scripture-reader :is(button, select, a):focus-visible { outline: 2px solid #077c6e; outline-offset: 2px; }
 .scripture-header {
+  position:sticky;top:0;z-index:1;
   display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
   background: linear-gradient(112deg,#dff2e9,#fff4db);
   padding: 11px 12px 10px 15px;

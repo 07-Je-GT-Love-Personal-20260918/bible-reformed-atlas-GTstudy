@@ -1,6 +1,6 @@
 # 整本圣经 · 救赎历史与逐卷深读
 
-**整本圣经-20261203-v2.12.0-GTstudy**
+**整本圣经-20261203-v2.12.1-GTstudy**
 
 首页从摩西五经直接开始，逐组展示整本圣经 66 卷。全景、地图、对读、专题和信经集中置于书卷后。
 
@@ -9,8 +9,8 @@
 | 平台 | 公开地址 |
 | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/bible-reformed-atlas-GTstudy/ |
-| Vercel | https://bible-reformed-atlas-20261203-v2-12-gtstudy.vercel.app/ |
-| Surge | https://bible-reformed-atlas-20261203-v2-12-gtstudy.surge.sh/ |
+| Vercel | https://bible-reformed-atlas-20261203-v2-12-1-gtstudy.vercel.app/ |
+| Surge | https://bible-reformed-atlas-20261203-v2-12-1-gtstudy.surge.sh/ |
 | GitHub 源码 | https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy |
 
 仓库已按要求改名为仅含主题与GTstudy的 `bible-reformed-atlas-GTstudy`，ID仍为1376927002，没有新建重复仓库。旧GitHub仓库链接由GitHub重定向；Pages应使用上表新路径，不能把仓库重定向等同于Pages路径重定向。旧Vercel域名和两个旧Surge域名继续保留。
@@ -20,6 +20,7 @@
 - 首页继续一卷一行。书名、章数、时代处境与操作并排；主旨与写作目的同组；三段结构与关键经文并排。窄屏按原顺序换行。
 - 66 卷各有一个独立的记忆图标，悬停可查看含义。图标以书卷中的人物、事物或论证为提示。
 - 左上角改为全站目录。当前书卷或当前专题的可跳转小节首先展示。可查询全站书卷、专题和小节，也可展开完整页面索引。
+- v2.12.1 修正横屏下经文窗遮住来源链接的问题。空间不足时，经文窗在引用上方或下方滚动。
 - [v2.11.0 发布前恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/bible-reformed-atlas-GTstudy/releases/tag/v2.11.0-20261203)。
 
 ## v2.11 更新 · 2026-12-03

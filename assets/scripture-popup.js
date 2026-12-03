@@ -1,4 +1,4 @@
-import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.12';
+import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.12.1';
 
 const root = document.querySelector('main') || document.body;
 const context = scriptureBooks[Number(document.documentElement.dataset.scriptureBook) - 1];
@@ -230,12 +230,14 @@ function position() {
   const readerWidth = Math.min(width - 2 * margin, 440);
   panel.style.width = readerWidth + 'px';
   panel.style.left = Math.max(margin, Math.min(box.left, width - readerWidth - margin)) + 'px';
-  const panelHeight = panel.offsetHeight;
-  const below = box.bottom + 9;
-  const above = box.top - panelHeight - 9;
-  let top = below + panelHeight <= height - margin ? below : above;
-  if (top < margin) top = box.top >= height / 2 ? margin : Math.max(margin, height - panelHeight - margin);
-  panel.style.top = top + 'px';
+  const gap = 9;
+  const above = Math.max(0, box.top - gap - margin);
+  const below = Math.max(0, height - box.bottom - gap - margin);
+  const naturalHeight = panel.scrollHeight + panel.offsetHeight - panel.clientHeight;
+  const placeBelow = naturalHeight <= below || (naturalHeight > above && below >= above);
+  const available = placeBelow ? below : above;
+  panel.style.maxHeight = available + 'px';
+  panel.style.top = (placeBelow ? box.bottom + gap : box.top - gap - Math.min(naturalHeight, available)) + 'px';
 }
 
 function requestPosition() {

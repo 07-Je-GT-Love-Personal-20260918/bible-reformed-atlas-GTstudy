@@ -94,8 +94,8 @@ await studyPage(
 );
 const routePage = await readFile('reading-routes.html', 'utf8');
 await writeFile('reading-routes.html', routePage
-  .replace('</head>', '<link rel="stylesheet" href="assets/reading-routes.css?v=2.12"></head>')
-  .replace('</body>', '<script src="assets/reading-routes.js?v=2.12" defer></script></body>'));
+  .replace('</head>', '<link rel="stylesheet" href="assets/reading-routes.css?v=2.12.1"></head>')
+  .replace('</body>', '<script src="assets/reading-routes.js?v=2.12.1" defer></script></body>'));
 
 const returnLinks = new Map();
 for (const route of routes) {
