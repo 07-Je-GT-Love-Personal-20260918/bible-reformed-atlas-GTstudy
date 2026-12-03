@@ -17,22 +17,38 @@ const bookIcons = {torah:'scroll',history:'house',wisdom:'music',major:'flame',m
 const card = (b,g) => {
   const id = number(b.i);
   const context = contexts[b.i];
-  const [,part1,,part2,,part3,,question] = depth[b.i];
+  const [,part1,explain1,part2,explain2,part3,explain3,question] = depth[b.i];
+  const stages = [[part1,explain1],[part2,explain2],[part3,explain3]];
+  const stageCards = stages.map(([heading]) => {
+    const [chapters, title] = heading.split(' · ', 2);
+    return title ? `<li><small>${esc(chapters)}</small><strong>${esc(title)}</strong></li>` : `<li><strong>${esc(heading)}</strong></li>`;
+  }).join('');
   const href = url(b.i);
   return `<article class="book-card library-book" id="book-${id}" data-group="${g.id}" data-testament="${g.testament}"
     data-search="${esc([b.name,b.english,b.core,b.why,context.era,question,...b.tags].join(' ').toLowerCase())}" style="--book-color:${g.color}">
-    <div class="library-book-copy"><h3><a href="${href}" data-reading-book="${b.i+1}">${esc(b.name)}</a></h3><p class="library-core">${esc(b.core)}</p></div>
-    <div class="library-book-side"><small data-scripture-ignore>${b.chapters} 章</small><button type="button" class="save-book" data-save-book="${b.i+1}" aria-label="收藏${esc(b.name)}" aria-pressed="false">${icon('mark')}</button></div>
-    <button type="button" class="library-preview" data-preview="${id}" aria-haspopup="dialog" aria-label="${esc(b.name)}卷内概览" hidden>${icon('layers')} 卷内概览</button>
+    <div class="library-identity">
+      <div class="library-name-row">
+        <h3><a href="${href}" data-reading-book="${b.i+1}">${esc(b.name)}</a></h3>
+        <div class="library-book-side"><small data-scripture-ignore>${b.chapters} 章</small><button type="button" class="save-book" data-save-book="${b.i+1}" aria-label="收藏${esc(b.name)}" aria-pressed="false">${icon('mark')}</button></div>
+      </div>
+      <p class="library-era">${icon('compass')} ${esc(context.era)}</p>
+      <p class="library-core">${esc(b.core)}</p>
+      <button type="button" class="library-preview" data-preview="${id}" aria-haspopup="dialog" aria-label="${esc(b.name)}卷内概览" hidden>${icon('layers')} 卷内概览</button>
+    </div>
+    <div class="library-overview">
+      <div class="library-purpose"><h4>${icon('notes')} 为何写</h4><p>${esc(b.why)}</p></div>
+      <div class="library-structure"><h4>${icon('story')} 三段结构</h4><ol>${stageCards}</ol></div>
+      <div class="library-evidence"><h4>${icon('book')} 关键经文</h4><p class="reference">${esc(context.refs)}</p></div>
+    </div>
     <template id="summary-${id}">
       <p class="preview-era">${icon('compass')} ${esc(context.era)} · ${b.chapters} 章</p>
       <h2>${esc(b.name)}</h2>
-      <p class="preview-thesis">${esc(b.core)}</p>
+      <p class="preview-thesis">${esc(context.argument)}</p>
       <div class="preview-grid">
-        <section><h3>${icon('compass')} 处境与写作目的</h3><p>${esc(context.context)}</p><p>${esc(b.why)}</p></section>
-        <section><h3>${icon('layers')} 三段结构</h3><ol>${[part1,part2,part3].map(part=>`<li>${esc(part)}</li>`).join('')}</ol></section>
+        <section><h3>${icon('compass')} 历史与处境</h3><p>${esc(context.context)}</p></section>
+        <section><h3>${icon('layers')} 各段怎样推进</h3><ol>${stages.map(([heading,explanation])=>`<li><strong>${esc(heading)}</strong><p>${esc(explanation)}</p></li>`).join('')}</ol></section>
         <section><h3>${icon('cross')} 基督与救赎主线</h3><p>${esc(b.christ)}</p></section>
-        <section><h3>${icon('lamp')} 关键经文与研读问题</h3><p class="reference">${esc(context.refs)}</p><p>${esc(question)}</p></section>
+        <section><h3>${icon('lamp')} 难点与研读问题</h3><p>${esc(context.caution)}</p><p class="reference">${esc(context.refs)}</p><p>${esc(question)}</p></section>
       </div>
       <a class="button" href="${href}" data-reading-book="${b.i+1}">打开逐卷精读 ${icon('arrow')}</a>
     </template></article>`;

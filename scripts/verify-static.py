@@ -75,6 +75,7 @@ assert home.count('class="book-card library-book"')==66
 assert home.count('id="homeDirectory"')==1 and 'class="atlas-brand"' not in home
 assert home.index('id="torah"') < home.index('id="revelation"') < home.index('id="study-topics"')
 assert home.count('class="library-preview"')==66
+assert all(home.count(f'class="library-{content}"')==66 for content in ['purpose','structure','evidence'])
 assert len([r for r in (root/'data/acts-atlas-v2.tsv').read_text(encoding='utf-8').splitlines()])==46
 harmony=json.loads((root/'data/gospel-harmony-v2.json').read_text(encoding='utf-8'))
 seen=[]

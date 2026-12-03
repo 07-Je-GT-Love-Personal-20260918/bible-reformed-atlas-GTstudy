@@ -22,7 +22,7 @@ jobs:
       - name: Publish verified static directory
         if: env.SURGE_TOKEN != ''
         run: |
-          npx --yes --package=surge@0.44.6 surge dist bible-reformed-atlas-20261203-v2-10-gtstudy.surge.sh
+          npx --yes --package=surge@0.44.6 surge dist bible-reformed-atlas-20261203-v2-11-gtstudy.surge.sh
       - name: Report missing deployment credential
         if: env.SURGE_TOKEN == ''
         run: echo 'SURGE_TOKEN repository secret must be configured for automatic publishing.'

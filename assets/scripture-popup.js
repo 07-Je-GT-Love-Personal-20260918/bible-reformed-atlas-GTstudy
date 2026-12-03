@@ -1,4 +1,4 @@
-import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.10';
+import {findScriptures, readingSegments, scriptureBooks} from './scripture-references.js?v=2.11';
 
 const root = document.querySelector('main') || document.body;
 const context = scriptureBooks[Number(document.documentElement.dataset.scriptureBook) - 1];
